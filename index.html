@@ -52,8 +52,8 @@ button:disabled{cursor:default}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
 .brand svg{flex:none;color:var(--accent)}
 .sub{color:var(--muted);font-size:.875rem}
-.tools{display:flex;gap:6px}
-.tool{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.8125rem;color:var(--muted);min-height:36px}
+.tools{display:flex;gap:4px;flex-wrap:wrap}
+.tool{white-space:nowrap;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 8px;font-size:.75rem;color:var(--muted);min-height:36px}
 .tool:hover{color:var(--fg);border-color:var(--muted)}
 .label{font-size:.75rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600}
 section{display:flex;flex-direction:column;gap:16px}
@@ -181,8 +181,8 @@ details.lbrow:first-of-type .rk{color:var(--lv3)}
 @media (min-width:960px){
   main{max-width:1120px}
   #home{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
-  #home>.panel:first-child{grid-row:1 / span 6}
-  #quiz,#results{max-width:780px;margin:0 auto}
+  #home>.panel:first-child{grid-row:1 / span 5}
+  #quiz,#results,#cards,#group,#groups{max-width:780px;margin:0 auto}
   .question{font-size:1.35rem}
   .tiles{grid-template-columns:repeat(3,1fr)}
 }
@@ -197,6 +197,7 @@ details.lbrow:first-of-type .rk{color:var(--lv3)}
       <div><h1>Security+ Drill</h1><p class="sub" id="subline"></p></div>
     </div>
     <div class="tools">
+      <button class="tool" id="grpBtn" type="button" aria-label="Study groups and leaderboards">Groups</button>
       <button class="tool" id="themeBtn" type="button" aria-label="Change color theme"></button>
       <button class="tool" id="termBtn" type="button" aria-label="Switch between abbreviations and full terms"></button>
       <button class="tool" id="sizeBtn" type="button" aria-label="Change text size"></button>
@@ -248,37 +249,6 @@ details.lbrow:first-of-type .rk{color:var(--lv3)}
       <div class="row"><button class="btn primary big" id="cardGo" type="button">Start flashcards</button><span class="hint" id="cardHint"></span></div>
     </div>
 
-    <div class="panel stack" id="groupPanel">
-      <h2>Study groups</h2>
-      <p class="sub" id="grpText"></p>
-      <div class="stack" id="grpMine" style="gap:8px"></div>
-      <div class="stack" id="grpForm" style="gap:10px" hidden>
-        <span class="label">Create or join a group</span>
-        <input id="gName" type="text" maxlength="40" placeholder="Group name" autocomplete="off" aria-label="Group name">
-        <input id="gPass" type="password" maxlength="64" placeholder="Group password (6+ characters)" autocomplete="off" aria-label="Group password">
-        <input id="gUser" type="text" maxlength="20" placeholder="Your username for this group" autocomplete="off" aria-label="Your username">
-        <div class="row"><button class="btn primary" id="gJoin" type="button">Join group</button><button class="btn" id="gCreate" type="button">Create group</button></div>
-        <p class="hint" id="gMsg"></p>
-      </div>
-      <details class="mast" id="grpSetup">
-        <summary><span class="mname">Group server setup (one person, about 5 minutes)</span></summary>
-        <div class="stack" style="padding-bottom:12px;gap:10px">
-          <ol class="list">
-            <li>Go to console.firebase.google.com, sign in with a Google account and add a project (turn Google Analytics off).</li>
-            <li>In the project, open Build, then Realtime Database, then Create database. Pick any location and start in locked mode.</li>
-            <li>Open the Rules tab, replace everything with the rules below, and press Publish.</li>
-            <li>Copy the database address from the top of the Data tab (it looks like https://your-project-default-rtdb.firebaseio.com) and paste it below.</li>
-            <li>Tap Test connection. When it says Connected, tap Copy invite link and send it to your friends along with the group name and password.</li>
-          </ol>
-          <textarea id="gRules" rows="8" readonly spellcheck="false" aria-label="Firebase rules"></textarea>
-          <input id="gServer" type="url" placeholder="https://your-project-default-rtdb.firebaseio.com" autocomplete="off" aria-label="Database address">
-          <div class="row"><button class="btn" id="sRules" type="button">Copy rules</button><button class="btn" id="sSave" type="button">Save address</button><button class="btn primary" id="sTest" type="button">Test connection</button><button class="btn" id="gInviteHome" type="button" hidden>Copy invite link</button></div>
-          <p class="hint" id="sMsg"></p>
-          <p class="hint">Group stats are encrypted in your browser with a key made from the group name and password, so the database only holds scrambled data. Anyone who knows the name and password can read and join the group, so share them only with people you trust. A forgotten password cannot be recovered.</p>
-        </div>
-      </details>
-    </div>
-
     <div class="panel stack" id="weakPanel">
       <h2>Weak spots</h2>
       <p class="sub" id="weakText"></p>
@@ -311,6 +281,39 @@ details.lbrow:first-of-type .rk{color:var(--lv3)}
       <h2>Missed questions</h2>
       <p class="sub" id="missedText"></p>
       <div class="row"><button class="btn" id="drill" type="button">Drill missed questions</button></div>
+    </div>
+  </section>
+
+  <section id="groups" hidden>
+    <div class="panel stack" id="groupPanel">
+      <div class="qhead"><h2>Study groups</h2><button class="btn quiet" id="gsBack" type="button">Back</button></div>
+      <p class="sub" id="grpText"></p>
+      <div class="stack" id="grpMine" style="gap:8px"></div>
+      <div class="stack" id="grpForm" style="gap:10px" hidden>
+        <span class="label">Create or join a group</span>
+        <input id="gName" type="text" maxlength="40" placeholder="Group name" autocomplete="off" aria-label="Group name">
+        <input id="gPass" type="password" maxlength="64" placeholder="Group password (6+ characters)" autocomplete="off" aria-label="Group password">
+        <input id="gUser" type="text" maxlength="20" placeholder="Your username for this group" autocomplete="off" aria-label="Your username">
+        <div class="row"><button class="btn primary" id="gJoin" type="button">Join group</button><button class="btn" id="gCreate" type="button">Create group</button></div>
+        <p class="hint" id="gMsg"></p>
+      </div>
+      <details class="mast" id="grpSetup">
+        <summary><span class="mname">Group server setup (one person, about 5 minutes)</span></summary>
+        <div class="stack" style="padding-bottom:12px;gap:10px">
+          <ol class="list">
+            <li>Go to console.firebase.google.com, sign in with a Google account and add a project (turn Google Analytics off).</li>
+            <li>In the project, open Build, then Realtime Database, then Create database. Pick any location and start in locked mode.</li>
+            <li>Open the Rules tab, replace everything with the rules below, and press Publish.</li>
+            <li>Copy the database address from the top of the Data tab (it looks like https://your-project-default-rtdb.firebaseio.com) and paste it below.</li>
+            <li>Tap Test connection. When it says Connected, tap Copy invite link and send it to your friends along with the group name and password.</li>
+          </ol>
+          <textarea id="gRules" rows="8" readonly spellcheck="false" aria-label="Firebase rules"></textarea>
+          <input id="gServer" type="url" placeholder="https://your-project-default-rtdb.firebaseio.com" autocomplete="off" aria-label="Database address">
+          <div class="row"><button class="btn" id="sRules" type="button">Copy rules</button><button class="btn" id="sSave" type="button">Save address</button><button class="btn primary" id="sTest" type="button">Test connection</button><button class="btn" id="gInviteHome" type="button" hidden>Copy invite link</button></div>
+          <p class="hint" id="sMsg"></p>
+          <p class="hint">Group stats are encrypted in your browser with a key made from the group name and password, so the database only holds scrambled data. Anyone who knows the name and password can read and join the group, so share them only with people you trust. A forgotten password cannot be recovered.</p>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -538,7 +541,7 @@ function weakGroups(){
 }
 
 var run = null;
-function show(name){ ["home","quiz","results","cards","group"].forEach(function(n){ $(n).hidden = (n !== name); }); window.scrollTo(0,0); }
+function show(name){ ["home","quiz","results","cards","group","groups"].forEach(function(n){ $(n).hidden = (n !== name); }); window.scrollTo(0,0); }
 function level(acc){ return acc < 0.7 ? "weak" : acc >= 0.85 ? "strong" : ""; }
 function bar(name, r, t, label, cls){
   var row = el("div","bar"); row.appendChild(el("span","name",name));
@@ -1054,6 +1057,8 @@ async function enterGroup(mode){
   }catch(e){ gmsg(fbErr(e), true); }
   finally{ $("gJoin").disabled = $("gCreate").disabled = false; }
 }
+$("grpBtn").onclick = function(){ stopTimer(); renderGroups(); show("groups"); };
+$("gsBack").onclick = function(){ renderHome(); show("home"); };
 $("gJoin").onclick = function(){ enterGroup("join"); };
 $("gCreate").onclick = function(){ enterGroup("create"); };
 $("sSave").onclick = function(){
@@ -1135,7 +1140,7 @@ function renderBoard(){
   $("boardNote").textContent = list.length ? (board === "acc" ? "Accuracy counts once you have answered " + MIN_ACC + " questions. Tap a name to see their breakdown." : "Tap a name to see their breakdown.") : "No members yet.";
 }
 $("gRefresh").onclick = function(){ $("gSync").textContent = "Refreshing..."; refreshGroup(true); };
-$("gBack").onclick = function(){ clearInterval(grpTimer); renderHome(); show("home"); };
+$("gBack").onclick = function(){ clearInterval(grpTimer); renderGroups(); show("groups"); };
 $("gInvite").onclick = function(){ copyText(inviteLink(), function(ok){ $("gSync").textContent = ok ? "Invite link copied. Share it with the group name and password." : "Copy blocked: " + inviteLink(); }); };
 $("gLeave").onclick = async function(){
   var b = $("gLeave");
@@ -1144,7 +1149,7 @@ $("gLeave").onclick = async function(){
   var g = curGroup;
   try{ await fbCall("groups/" + g.gid + "/m/" + g.mid, "DELETE"); }catch(e){}
   store.groups = store.groups.filter(function(x){ return x !== g; }); save();
-  clearInterval(grpTimer); curGroup = null; renderHome(); show("home");
+  clearInterval(grpTimer); curGroup = null; renderGroups(); show("groups");
 };
 
 /* invite link: #s=<server address> */
