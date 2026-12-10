@@ -12,6 +12,7 @@
 <style>html{color-scheme:dark}body{margin:0}</style>
 <title>Security+ Drill</title>
 <meta name="description" content="A practice quiz app for the CompTIA Security+ SY0-701 exam. Choose a difficulty from easy to impossible, mix all five domains or pick specific ones, and answer multiple-choice questions with an explanation after every answer. A dynamic mode finds your weak topics and targets them. Dark and light themes with adjustable text size. Works like a Kahoot or Blooket style study tool.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
@@ -172,6 +173,8 @@ details.lbrow .who{font-weight:600;overflow-wrap:anywhere}
 details.lbrow .val{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
 details.lbrow .bars{padding-bottom:12px}
 details.lbrow:first-of-type .rk{color:var(--lv3)}
+.leavebar{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.linkbtn.leave{color:var(--bad)}
 /* devices: phones get big tap targets, desktops get a two-column home and keyboard hints */
 .keys{display:none;color:var(--muted);font-size:.8125rem;text-align:center}
 :root[data-device="desktop"] .keys{display:block}
@@ -262,6 +265,20 @@ details.lbrow:first-of-type .rk{color:var(--lv3)}
       <div class="bars" id="bars"></div>
       <div class="bars" id="lvBars"></div>
       <div class="stack" style="gap:8px"><span class="label">Topic mastery</span><div class="stack" id="topicMastery" style="gap:8px"></div></div>
+      <div class="stack" style="gap:8px">
+        <span class="label">Sync across devices</span>
+        <div class="stack" id="pfOut" style="gap:8px">
+          <p class="hint">Make a profile to use the same progress, topic mastery and group on your phone and laptop. Use the same name and password on each device.</p>
+          <input id="pfName" type="text" maxlength="30" placeholder="Profile name" autocomplete="off" aria-label="Profile name">
+          <input id="pfPass" type="password" maxlength="64" placeholder="Profile password (8+ characters)" autocomplete="off" aria-label="Profile password">
+          <div class="row"><button class="btn primary" id="pfSignIn" type="button">Sign in</button><button class="btn" id="pfCreate" type="button">Create profile</button></div>
+        </div>
+        <div class="stack" id="pfIn" style="gap:8px" hidden>
+          <p class="hint" id="pfWho"></p>
+          <div class="row"><button class="btn primary" id="pfNow" type="button">Sync now</button><button class="btn quiet" id="pfOff" type="button">Sign out</button></div>
+        </div>
+        <p class="hint" id="pfMsg"></p>
+      </div>
       <div class="row"><button class="btn quiet" id="reset" type="button">Reset progress</button><span class="hint" id="resetHint"></span></div>
       <div class="stack" style="gap:8px">
         <span class="label">Back up or move your progress</span>
@@ -285,35 +302,41 @@ details.lbrow:first-of-type .rk{color:var(--lv3)}
   </section>
 
   <section id="groups" hidden>
-    <div class="panel stack" id="groupPanel">
-      <div class="qhead"><h2>Study groups</h2><button class="btn quiet" id="gsBack" type="button">Back</button></div>
+    <div class="panel stack">
+      <div class="qhead"><h2>Study group</h2><button class="btn quiet" id="gsBack" type="button">Back</button></div>
       <p class="sub" id="grpText"></p>
       <div class="stack" id="grpMine" style="gap:8px"></div>
-      <div class="stack" id="grpForm" style="gap:10px" hidden>
-        <span class="label">Create or join a group</span>
+      <div class="stack" id="grpForm" style="gap:10px">
         <input id="gName" type="text" maxlength="40" placeholder="Group name" autocomplete="off" aria-label="Group name">
-        <input id="gPass" type="password" maxlength="64" placeholder="Group password (6+ characters)" autocomplete="off" aria-label="Group password">
-        <input id="gUser" type="text" maxlength="20" placeholder="Your username for this group" autocomplete="off" aria-label="Your username">
-        <div class="row"><button class="btn primary" id="gJoin" type="button">Join group</button><button class="btn" id="gCreate" type="button">Create group</button></div>
+        <input id="gPass" type="password" maxlength="64" placeholder="Group password" autocomplete="off" aria-label="Group password">
+        <input id="gUser" type="text" maxlength="20" placeholder="Your username" autocomplete="off" aria-label="Your username">
+        <button class="btn primary big" id="gJoin" type="button">Join group</button>
         <p class="hint" id="gMsg"></p>
       </div>
-      <details class="mast" id="grpSetup">
-        <summary><span class="mname">Group server setup (one person, about 5 minutes)</span></summary>
-        <div class="stack" style="padding-bottom:12px;gap:10px">
-          <ol class="list">
-            <li>Go to console.firebase.google.com, sign in with a Google account and add a project (turn Google Analytics off).</li>
-            <li>In the project, open Build, then Realtime Database, then Create database. Pick any location and start in locked mode.</li>
-            <li>Open the Rules tab, replace everything with the rules below, and press Publish.</li>
-            <li>Copy the database address from the top of the Data tab (it looks like https://your-project-default-rtdb.firebaseio.com) and paste it below.</li>
-            <li>Tap Test connection. When it says Connected, tap Copy invite link and send it to your friends along with the group name and password.</li>
-          </ol>
-          <textarea id="gRules" rows="8" readonly spellcheck="false" aria-label="Firebase rules"></textarea>
-          <input id="gServer" type="url" placeholder="https://your-project-default-rtdb.firebaseio.com" autocomplete="off" aria-label="Database address">
-          <div class="row"><button class="btn" id="sRules" type="button">Copy rules</button><button class="btn" id="sSave" type="button">Save address</button><button class="btn primary" id="sTest" type="button">Test connection</button><button class="btn" id="gInviteHome" type="button" hidden>Copy invite link</button></div>
-          <p class="hint" id="sMsg"></p>
-          <p class="hint">Group stats are encrypted in your browser with a key made from the group name and password, so the database only holds scrambled data. Anyone who knows the name and password can read and join the group, so share them only with people you trust. A forgotten password cannot be recovered.</p>
-        </div>
-      </details>
+      <div class="leavebar">
+        <button class="linkbtn" id="grpMore" type="button">Start a new group or set up the server</button>
+      </div>
+      <div class="stack" id="grpAdmin" style="gap:12px" hidden>
+        <p class="hint">To start a group, fill in the group name, a password (6 or more characters) and your username above, then tap Create group. Friends join with the same name and password.</p>
+        <div class="row"><button class="btn" id="gCreate" type="button">Create group</button></div>
+        <details class="mast" id="grpSetup">
+          <summary><span class="mname">Group server setup (one person, about 5 minutes)</span></summary>
+          <div class="stack" style="padding-bottom:12px;gap:10px">
+            <ol class="list">
+              <li>Go to console.firebase.google.com, sign in with a Google account and add a project (turn Google Analytics off).</li>
+              <li>In the project, open Build, then Realtime Database, then Create database. Pick any location and start in locked mode.</li>
+              <li>Open the Rules tab, replace everything with the rules below, and press Publish.</li>
+              <li>Copy the database address from the top of the Data tab (it looks like https://your-project-default-rtdb.firebaseio.com) and paste it below.</li>
+              <li>Tap Test connection. When it says Connected, tap Copy invite link and send it to your friends along with the group name and password.</li>
+            </ol>
+            <textarea id="gRules" rows="8" readonly spellcheck="false" aria-label="Firebase rules"></textarea>
+            <input id="gServer" type="url" placeholder="https://your-project-default-rtdb.firebaseio.com" autocomplete="off" aria-label="Database address">
+            <div class="row"><button class="btn" id="sRules" type="button">Copy rules</button><button class="btn" id="sSave" type="button">Save address</button><button class="btn primary" id="sTest" type="button">Test connection</button><button class="btn" id="gInviteHome" type="button" hidden>Copy invite link</button></div>
+            <p class="hint" id="sMsg"></p>
+            <p class="hint">Group stats are encrypted in your browser with a key made from the group name and password, so the database only holds scrambled data. Anyone who knows the name and password can read and join the group, so share them only with people you trust. A forgotten password cannot be recovered.</p>
+          </div>
+        </details>
+      </div>
     </div>
   </section>
 
@@ -362,7 +385,8 @@ details.lbrow:first-of-type .rk{color:var(--lv3)}
       <div class="pills" id="boardSeg" role="group" aria-label="Leaderboard"></div>
       <div class="stack" id="board" style="gap:8px"></div>
       <p class="hint" id="boardNote"></p>
-      <div class="row"><button class="btn" id="gRefresh" type="button">Refresh</button><button class="btn" id="gInvite" type="button">Copy invite link</button><button class="btn quiet" id="gLeave" type="button">Leave group</button><button class="btn quiet" id="gBack" type="button">Back</button></div>
+      <div class="row"><button class="btn" id="gRefresh" type="button">Refresh</button><button class="btn" id="gInvite" type="button">Copy invite link</button><button class="btn quiet" id="gBack" type="button">Back</button></div>
+      <div class="leavebar"><button class="linkbtn leave" id="gLeave" type="button">Leave group</button><p class="hint">Groups with no activity from anyone for 30 days are deleted.</p></div>
     </div>
   </section>
 
@@ -420,21 +444,29 @@ var THEMES = [["dark","Dark"],["light","Light"]];
 var SIZES = [["S",100],["M",112.5],["L",125]];
 
 function blankStats(){ return {1:{r:0,t:0},2:{r:0,t:0},3:{r:0,t:0},4:{r:0,t:0},5:{r:0,t:0}}; }
-var store = {stats:blankStats(), rec:{}, tick:0, domains:[1,2,3,4,5], len:10, mode:"balanced", diff:0, theme:"dark", size:1, flags:{}, time:0, fb:"", groups:[], terms:"short", deepOpen:true, focus:"all", fdir:"a2m", flen:25, acr:{}};
+var store = {stats:blankStats(), rec:{}, tick:0, domains:[1,2,3,4,5], len:10, mode:"balanced", diff:0, theme:"dark", size:1, flags:{}, dev:"", devTime:{}, epoch:0, gts:0, profile:null, fb:"", groups:[], terms:"short", deepOpen:true, focus:"all", fdir:"a2m", flen:25, acr:{}};
 
 function load(){
   try{
     var raw = localStorage.getItem(KEY);
     if(raw){
       var p = JSON.parse(raw);
-      if(p && p.stats && p.rec){ ["stats","rec","tick","domains","len","mode","diff","theme","size","flags","time","fb","groups","terms","deepOpen","focus","fdir","flen","acr"].forEach(function(k){ if(p[k] !== undefined) store[k] = p[k]; }); }
+      if(p && p.stats && p.rec){ ["stats","rec","tick","domains","len","mode","diff","theme","size","flags","time","fb","groups","terms","deepOpen","focus","fdir","flen","acr","dev","devTime","epoch","gts","profile","time"].forEach(function(k){ if(p[k] !== undefined) store[k] = p[k]; }); }
     }
   }catch(e){}
   if(!store.flags || typeof store.flags !== "object") store.flags = {};
-  if(!isFinite(store.time) || store.time < 0) store.time = 0;
+  if(typeof store.dev !== "string" || !/^[0-9a-f]{8,16}$/.test(store.dev)){ var db0 = new Uint8Array(6); try{ crypto.getRandomValues(db0); }catch(e){ for(var z=0;z<6;z++) db0[z] = Math.floor(Math.random()*256); } store.dev = ""; for(var z2=0;z2<6;z2++) store.dev += (db0[z2] < 16 ? "0" : "") + db0[z2].toString(16); }
+  if(!store.devTime || typeof store.devTime !== "object") store.devTime = {};
+  if(isFinite(store.time) && store.time > 0 && !store.devTime[store.dev]) store.devTime[store.dev] = Math.floor(store.time);
+  delete store.time;
+  for(var dk0 in store.devTime){ if(!/^[0-9a-f]{8,16}$/.test(dk0) || !isFinite(store.devTime[dk0]) || store.devTime[dk0] < 0) delete store.devTime[dk0]; }
+  if(!isFinite(store.epoch) || store.epoch < 0) store.epoch = 0;
+  if(!isFinite(store.gts) || store.gts < 0) store.gts = 0;
+  var pf = store.profile;
+  if(!pf || typeof pf.name !== "string" || !/^[0-9a-f]{32}$/.test(pf.uid || "") || typeof pf.key !== "string") store.profile = null;
   if(typeof store.fb !== "string") store.fb = "";
   if(!Array.isArray(store.groups)) store.groups = [];
-  store.groups = store.groups.filter(function(g){ return g && g.gid && g.key && g.mid && g.user && g.name; });
+  store.groups = store.groups.filter(function(g){ return g && g.gid && g.key && g.mid && g.user && g.name; }).slice(0,1);
   for(var id in store.rec){ if(!BYID[id]) delete store.rec[id]; }
   for(var fid in store.flags){ if(!BYID[fid]) delete store.flags[fid]; }
   if(!Array.isArray(store.domains) || !store.domains.length) store.domains = [1,2,3,4,5];
@@ -451,6 +483,8 @@ function load(){
   if([10,25,50,0].indexOf(store.flen) < 0) store.flen = 25;
   if(!store.acr || typeof store.acr !== "object") store.acr = {};
 }
+function getTime(){ var s = 0; for(var k in store.devTime) s += store.devTime[k] || 0; return s; }
+function addTime(n){ store.devTime[store.dev] = (store.devTime[store.dev] || 0) + n; }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }
 
 function $(id){ return document.getElementById(id); }
@@ -642,7 +676,7 @@ function renderHome(){
   var tr = 0, tt = 0;
   [1,2,3,4,5].forEach(function(d){ tr += store.stats[d].r; tt += store.stats[d].t; });
   var stats = $("stats"); stats.textContent = "";
-  [["Answered",tt],["Correct",tr],["Accuracy",tt ? pct(tr,tt)+"%" : "-"],["Mastered",masteredCount() + " / " + BANK.length],["Unseen",BANK.length - seenCount()],["Study time",fmtTime(store.time)]].forEach(function(s){
+  [["Answered",tt],["Correct",tr],["Accuracy",tt ? pct(tr,tt)+"%" : "-"],["Mastered",masteredCount() + " / " + BANK.length],["Unseen",BANK.length - seenCount()],["Study time",fmtTime(getTime())]].forEach(function(s){
     var box = el("div","stat"); box.appendChild(el("b","",String(s[1]))); box.appendChild(el("span","sub",s[0])); stats.appendChild(box);
   });
   renderMastery();
@@ -890,7 +924,7 @@ function finish(){
   $("weakGo2").hidden = !weakGroups().length;
   show("results");
   $("again").focus();
-  syncAll(true);
+  afterWork();
 }
 
 /* ---------- Wiring ---------- */
@@ -916,7 +950,7 @@ $("sizeBtn").onclick = function(){ store.size = (store.size + 1) % SIZES.length;
 $("reset").onclick = function(){
   var b = $("reset");
   if(b.dataset.armed === "1"){
-    store.stats = blankStats(); store.rec = {}; store.tick = 0; store.time = 0; store.acr = {}; save();
+    store.stats = blankStats(); store.rec = {}; store.tick = 0; store.devTime = {}; store.devTime[store.dev] = 0; store.acr = {}; store.epoch = Date.now(); save(); syncProfile(true);
     b.dataset.armed = ""; b.textContent = "Reset progress"; renderHome();
   } else {
     b.dataset.armed = "1"; b.textContent = "Tap again to erase all progress";
@@ -936,10 +970,33 @@ document.addEventListener("keydown", function(e){
 var RULES_TEXT = JSON.stringify({rules:{".read":false,".write":false,groups:{"$gid":{".read":true,".write":true,
   meta:{".validate":"newData.hasChildren(['c'])",c:{".validate":"newData.isNumber()"},"$other":{".validate":false}},
   m:{"$mid":{".validate":"newData.hasChildren(['iv','ct'])",iv:{".validate":"newData.isString() && newData.val().length < 64"},ct:{".validate":"newData.isString() && newData.val().length < 24000"},"$other":{".validate":false}}},
-  "$other":{".validate":false}}}}}, null, 2);
+  "$other":{".validate":false}}},
+  users:{"$uid":{".read":true,".write":true,".validate":"newData.hasChildren(['iv','ct'])",iv:{".validate":"newData.isString() && newData.val().length < 64"},ct:{".validate":"newData.isString() && newData.val().length < 500000"},"$other":{".validate":false}}}}}, null, 2);
 var BOARDS = [["acc","Accuracy"],["cor","Total correct"],["time","Study time"],["mas","Mastered"],["ans","Answered"]];
 var MIN_ACC = 20;
-var curGroup = null, board = "acc", members = [], grpTimer = null, lastSig = {}, lastPush = 0;
+var curGroup = null, board = "acc", members = [], grpTimer = null, lastSig = {}, lastPush = 0, swept = false, EXPIRY_MS = 30*24*3600*1000;
+async function expiredWith(gid, key){
+  var all = await fbCall("groups/" + gid + "/m", "GET") || {}, n = 0, newest = 0;
+  for(var id in all){ n++; var o = cleanMember(await unseal(key, all[id]), id); if(o && o.ts > newest) newest = o.ts; }
+  return n > 0 && newest < Date.now() - EXPIRY_MS;
+}
+async function dropGroup(gid){ try{ await fbCall("groups/" + gid, "DELETE"); }catch(e){} }
+function forgetGroup(note){
+  store.groups = []; store.gts = Date.now(); save(); syncProfile(true); curGroup = null; clearInterval(grpTimer);
+  renderGroups(); show("groups"); gmsg(note, false);
+}
+async function startupSweep(){
+  try{
+    if(store.fb && store.groups.length && cryptoOk()){
+      var g = store.groups[0];
+      if(await expiredWith(g.gid, g.key)){
+        await dropGroup(g.gid); store.groups = []; store.gts = Date.now(); save(); syncProfile(true); pendingNote = "Your group had no activity for 30 days, so it was deleted.";
+      }
+    }
+  }catch(e){}
+  swept = true; renderGroups();
+}
+var pendingNote = "";
 
 function b64(u8){ var s = ""; for(var i=0;i<u8.length;i++) s += String.fromCharCode(u8[i]); return btoa(s); }
 function unb64(s){ var b = atob(s), u = new Uint8Array(b.length); for(var i=0;i<b.length;i++) u[i] = b.charCodeAt(i); return u; }
@@ -950,10 +1007,11 @@ function cleanUrl(u){
   return /^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)*\.(firebaseio\.com|firebasedatabase\.app)$/i.test(u) ? u : "";
 }
 function normName(s){ return String(s || "").trim().toLowerCase().replace(/\s+/g, " "); }
-async function deriveGroup(name, pass){
+async function deriveGroup(name, pass){ return deriveKeys("secplus-drill:", name, pass); }
+async function deriveKeys(prefix, name, pass){
   var enc = new TextEncoder();
   var base = await crypto.subtle.importKey("raw", enc.encode(pass), "PBKDF2", false, ["deriveBits"]);
-  var bits = new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2", salt:enc.encode("secplus-drill:" + normName(name)), iterations:150000, hash:"SHA-256"}, base, 384));
+  var bits = new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2", salt:enc.encode(prefix + normName(name)), iterations:150000, hash:"SHA-256"}, base, 384));
   return {gid:hex(bits.slice(0,16)), key:b64(bits.slice(16,48))};
 }
 async function aesKey(b){ return crypto.subtle.importKey("raw", unb64(b), "AES-GCM", false, ["encrypt","decrypt"]); }
@@ -986,7 +1044,7 @@ function myPayload(user){
   var tr = 0, tt = 0, d = {};
   [1,2,3,4,5].forEach(function(k){ tr += store.stats[k].r; tt += store.stats[k].t; d[k] = [store.stats[k].r, store.stats[k].t]; });
   var w = weakGroups().slice(0,5).map(function(x){ return [x.name, Math.round(x.c/x.n*100), x.n]; });
-  return {u:user, ts:Date.now(), a:tt, c:tr, s:Math.floor(store.time), m:masteredCount(), d:d, w:w};
+  return {u:user, ts:Date.now(), a:tt, c:tr, s:Math.floor(getTime()), m:masteredCount(), d:d, w:w};
 }
 function safeNum(x){ x = +x; return isFinite(x) && x >= 0 ? Math.floor(x) : 0; }
 function cleanMember(o, mid){
@@ -1000,8 +1058,8 @@ async function pushGroup(g){
   await fbCall("groups/" + g.gid + "/m/" + g.mid, "PUT", rec);
 }
 async function syncAll(force){
-  if(!store.fb || !store.groups.length || !cryptoOk()) return;
-  var sig = [store.time - store.time % 60, masteredCount()]; [1,2,3,4,5].forEach(function(k){ sig.push(store.stats[k].r, store.stats[k].t); });
+  if(!swept || !store.fb || !store.groups.length || !cryptoOk()) return;
+  var sig = [getTime() - getTime() % 60, masteredCount()]; [1,2,3,4,5].forEach(function(k){ sig.push(store.stats[k].r, store.stats[k].t); });
   sig = sig.join(",");
   if(!force && sig === lastSig.v) return;
   if(Date.now() - lastPush < 15000 && !force) return;
@@ -1014,24 +1072,28 @@ setInterval(function(){ syncAll(false); }, 60000);
 function renderGroups(){
   var has = !!store.fb;
   $("grpText").textContent = store.groups.length
-    ? "Open a group to see the leaderboards. Your stats update when you finish a quiz."
-    : (has ? "Create a group or join one a friend made. Everyone in a group sees each other's stats on the leaderboards." : "Study with friends: shared leaderboards for accuracy, total correct, study time and more. One person does a 5-minute server setup, then everyone joins with a group name and password.");
+    ? "Open your group to see the leaderboards. Your stats update when you finish a quiz."
+    : "Enter the group name, password and a username to join. Your group's stats and leaderboards are shared with everyone in it.";
   var mine = $("grpMine"); mine.textContent = "";
   store.groups.forEach(function(g){
     var b = el("button","btn"); b.type = "button"; b.textContent = g.name + " (you: " + g.user + ")"; b.style.textAlign = "left";
     b.onclick = function(){ openGroup(g); }; mine.appendChild(b);
   });
-  $("grpForm").hidden = !has;
-  $("grpSetup").open = !has || $("grpSetup").open;
+  $("grpForm").hidden = store.groups.length > 0;
+  $("grpMore").hidden = store.groups.length > 0;
+  if(pendingNote && !store.groups.length){ gmsg(pendingNote, false); pendingNote = ""; }
   $("gServer").value = store.fb || "";
   $("gRules").value = RULES_TEXT;
   $("gInviteHome").hidden = !has;
+  $("grpMore").textContent = $("grpAdmin").hidden ? "Start a new group or set up the server" : "Hide group creation";
 }
 function gmsg(t, bad){ var m = $("gMsg"); m.textContent = t; m.style.color = bad ? "var(--bad)" : ""; }
 function smsg(t, bad){ var m = $("sMsg"); m.textContent = t; m.style.color = bad ? "var(--bad)" : ""; }
 function validUser(u){ return /^[A-Za-z0-9 _.-]{2,20}$/.test(u); }
 async function enterGroup(mode){
   if(!cryptoOk()){ gmsg("This browser cannot do the encryption groups need. Try a current Chrome, Edge or Safari.", true); return; }
+  if(store.groups.length){ gmsg("You can only be in one group at a time. Leave your current group first.", true); return; }
+  if(!store.fb){ gmsg("This app has no group server set yet. Open the invite link your group's creator sent you, or ask them for it.", true); return; }
   var name = $("gName").value.trim(), pass = $("gPass").value, user = $("gUser").value.trim();
   if(name.length < 2 || name.length > 40){ gmsg("Group name must be 2 to 40 characters.", true); return; }
   if(pass.length < 6){ gmsg("Use a password of at least 6 characters.", true); return; }
@@ -1043,6 +1105,10 @@ async function enterGroup(mode){
     var existing = store.groups.filter(function(g){ return g.gid === dk.gid; })[0];
     if(existing){ gmsg("You are already in that group.", true); return; }
     var meta = await fbCall("groups/" + dk.gid + "/meta", "GET");
+    if(meta && await expiredWith(dk.gid, dk.key)){
+      await dropGroup(dk.gid); meta = null;
+      if(mode !== "create"){ gmsg("That group had no activity for 30 days and was deleted. Tap Create to start it again.", true); return; }
+    }
     if(mode === "create"){
       if(meta){ gmsg("A group with that name and password already exists. Tap Join instead.", true); return; }
       await fbCall("groups/" + dk.gid + "/meta", "PUT", {c:Date.now()});
@@ -1051,14 +1117,19 @@ async function enterGroup(mode){
     for(var mid0 in all){ var o = await unseal(dk.key, all[mid0]); if(o && typeof o.u === "string" && o.u.toLowerCase() === user.toLowerCase()){ gmsg("That username is taken in this group. Pick another.", true); return; } }
     var g = {name:name, gid:dk.gid, key:dk.key, mid:hex(crypto.getRandomValues(new Uint8Array(8))), user:user};
     await pushGroup(g);
-    store.groups.push(g); save();
+    store.groups.push(g); store.gts = Date.now(); save(); syncProfile(true);
     $("gPass").value = ""; gmsg("", false);
     renderGroups(); openGroup(g);
   }catch(e){ gmsg(fbErr(e), true); }
   finally{ $("gJoin").disabled = $("gCreate").disabled = false; }
 }
-$("grpBtn").onclick = function(){ stopTimer(); renderGroups(); show("groups"); };
+$("grpBtn").onclick = function(){ stopTimer(); if(store.groups.length) openGroup(store.groups[0]); else { renderGroups(); show("groups"); } };
 $("gsBack").onclick = function(){ renderHome(); show("home"); };
+$("grpMore").onclick = function(){
+  var a = $("grpAdmin"); a.hidden = !a.hidden;
+  $("grpMore").textContent = a.hidden ? "Start a new group or set up the server" : "Hide group creation";
+  if(!a.hidden){ if(!store.fb) $("grpSetup").open = true; a.scrollIntoView({block:"nearest", behavior:"smooth"}); }
+};
 $("gJoin").onclick = function(){ enterGroup("join"); };
 $("gCreate").onclick = function(){ enterGroup("create"); };
 $("sSave").onclick = function(){
@@ -1074,6 +1145,10 @@ $("sTest").onclick = async function(){
     await fbCall("groups/zz_probe/meta", "PUT", {c:1});
     var back = await fbCall("groups/zz_probe/meta", "GET");
     await fbCall("groups/zz_probe", "DELETE");
+    await fbCall("users/zz_probe", "PUT", {iv:"a", ct:"b"});
+    var back2 = await fbCall("users/zz_probe", "GET");
+    await fbCall("users/zz_probe", "DELETE");
+    if(!(back2 && back2.ct === "b")){ smsg("Groups work, but the sync rules are missing. Copy the rules again, paste them into Firebase and publish.", true); return; }
     smsg(back && back.c === 1 ? "Connected. The server and rules work." : "Connected, but the reply was unexpected. Re-paste the rules.", !(back && back.c === 1));
     renderGroups();
   }catch(e){ smsg(fbErr(e), true); }
@@ -1083,7 +1158,8 @@ function inviteLink(){ return location.href.split("#")[0] + "#s=" + encodeURICom
 $("gInviteHome").onclick = function(){ copyText(inviteLink(), function(ok){ smsg(ok ? "Invite link copied. Friends who open it get the server address set automatically." : "Copy blocked here. The link is: " + inviteLink(), !ok); }); };
 
 /* ----- group screen ----- */
-function openGroup(g){
+async function openGroup(g){
+  try{ if(await expiredWith(g.gid, g.key)){ await dropGroup(g.gid); forgetGroup("Your group had no activity for 30 days, so it was deleted. You can create or join another."); return; } }catch(e){}
   curGroup = g; board = "acc"; members = [];
   $("gTitle").textContent = g.name; $("gSync").textContent = "Loading...";
   show("group"); renderBoard(); refreshGroup(true);
@@ -1140,17 +1216,114 @@ function renderBoard(){
   $("boardNote").textContent = list.length ? (board === "acc" ? "Accuracy counts once you have answered " + MIN_ACC + " questions. Tap a name to see their breakdown." : "Tap a name to see their breakdown.") : "No members yet.";
 }
 $("gRefresh").onclick = function(){ $("gSync").textContent = "Refreshing..."; refreshGroup(true); };
-$("gBack").onclick = function(){ clearInterval(grpTimer); renderGroups(); show("groups"); };
+$("gBack").onclick = function(){ clearInterval(grpTimer); renderHome(); show("home"); };
 $("gInvite").onclick = function(){ copyText(inviteLink(), function(ok){ $("gSync").textContent = ok ? "Invite link copied. Share it with the group name and password." : "Copy blocked: " + inviteLink(); }); };
 $("gLeave").onclick = async function(){
   var b = $("gLeave");
   if(b.dataset.armed !== "1"){ b.dataset.armed = "1"; b.textContent = "Tap again to leave"; setTimeout(function(){ b.dataset.armed = ""; b.textContent = "Leave group"; }, 4000); return; }
   b.dataset.armed = ""; b.textContent = "Leave group";
   var g = curGroup;
-  try{ await fbCall("groups/" + g.gid + "/m/" + g.mid, "DELETE"); }catch(e){}
-  store.groups = store.groups.filter(function(x){ return x !== g; }); save();
-  clearInterval(grpTimer); curGroup = null; renderGroups(); show("groups");
+  try{
+    await fbCall("groups/" + g.gid + "/m/" + g.mid, "DELETE");
+    var left = await fbCall("groups/" + g.gid + "/m", "GET");
+    if(!left || !Object.keys(left).length) await dropGroup(g.gid);
+  }catch(e){}
+  forgetGroup("You left the group.");
 };
+
+
+/* ----- sign in on several devices: an encrypted copy of your progress lives under your profile ----- */
+function snapshot(){
+  var g = store.groups[0] || null;
+  return {v:1, epoch:store.epoch, rec:store.rec, tick:store.tick, dev:store.devTime, acr:store.acr, flags:store.flags, gts:store.gts,
+    group: g ? {name:g.name, gid:g.gid, key:g.key, mid:g.mid, user:g.user} : null};
+}
+function cleanRec(r){ return r && isFinite(r.n) ? {n:safeNum(r.n), c:safeNum(r.c), s:safeNum(r.s), w:r.w ? 1 : 0, l:safeNum(r.l)} : null; }
+function recomputeStats(){
+  var st = blankStats();
+  for(var id in store.rec){ var q = BYID[id], r = store.rec[id]; if(q && st[q.d]){ st[q.d].r += r.c; st[q.d].t += r.n; } }
+  store.stats = st;
+}
+function mergeRemote(o){
+  if(!o || o.v !== 1) return false;
+  var re = safeNum(o.epoch), before = JSON.stringify([store.rec, store.groups, store.devTime]);
+  var rrec = {}; if(o.rec) for(var id in o.rec){ if(BYID[id]){ var x = cleanRec(o.rec[id]); if(x) rrec[id] = x; } }
+  var racr = {}; if(o.acr) for(var ak in o.acr){ var ar = cleanRec(o.acr[ak]); if(ar && (ACR_LOOK[ak] || ACR_LIST.some(function(z){ return z.a === ak; }))) racr[ak] = ar; }
+  var rdev = {}; if(o.dev) for(var dk in o.dev){ if(/^[0-9a-f]{8,16}$/.test(dk)) rdev[dk] = safeNum(o.dev[dk]); }
+  var rflags = {}; if(o.flags) for(var f in o.flags){ if(BYID[f]) rflags[f] = 1; }
+  if(re > store.epoch){
+    store.epoch = re; store.rec = rrec; store.tick = safeNum(o.tick); store.acr = racr; store.flags = rflags; store.devTime = rdev;
+  } else if(re === store.epoch){
+    for(var k in rrec){ var l = store.rec[k], r2 = rrec[k]; if(!l || r2.n > l.n || (r2.n === l.n && r2.l > l.l)) store.rec[k] = r2; }
+    for(var k2 in racr){ var l2 = store.acr[k2], r3 = racr[k2]; if(!l2 || r3.n > l2.n || (r3.n === l2.n && r3.l > l2.l)) store.acr[k2] = r3; }
+    for(var k3 in rflags) store.flags[k3] = 1;
+    for(var k4 in rdev){ if(k4 !== store.dev || rdev[k4] > (store.devTime[k4] || 0)) store.devTime[k4] = Math.max(rdev[k4], store.devTime[k4] || 0); }
+    store.tick = Math.max(store.tick, safeNum(o.tick));
+  }
+  if(re >= store.epoch) recomputeStats();
+  var rg = o.group, gts = safeNum(o.gts);
+  if(gts > store.gts || (gts === store.gts && !store.groups.length && rg)){
+    var ok = rg && typeof rg.name === "string" && typeof rg.user === "string" && /^[0-9a-f]{32}$/.test(rg.gid || "") && /^[0-9a-f]{16}$/.test(rg.mid || "") && typeof rg.key === "string" && rg.key.length < 80;
+    store.groups = ok ? [{name:rg.name.slice(0,40), gid:rg.gid, key:rg.key, mid:rg.mid, user:rg.user.slice(0,20)}] : [];
+    store.gts = gts;
+  }
+  save();
+  return before !== JSON.stringify([store.rec, store.groups, store.devTime]);
+}
+var profBusy = false, lastProf = 0;
+function pmsg(t, bad){ var m = $("pfMsg"); m.textContent = t; m.style.color = bad ? "var(--bad)" : ""; }
+function renderProfile(){
+  var p = store.profile;
+  $("pfOut").hidden = !!p; $("pfIn").hidden = !p;
+  if(p) $("pfWho").textContent = "Signed in as " + p.name + (p.at ? " · last synced " + new Date(p.at).toLocaleTimeString([], {hour:"numeric", minute:"2-digit"}) : "");
+}
+async function syncProfile(force){
+  var p = store.profile;
+  if(!p || !store.fb || !cryptoOk() || profBusy) return false;
+  if(!force && Date.now() - lastProf < 20000) return false;
+  profBusy = true;
+  try{
+    var raw = await fbCall("users/" + p.uid, "GET");
+    var changed = false;
+    if(raw && raw.iv && raw.ct){ var o = await unseal(p.key, raw); if(o) changed = mergeRemote(o); }
+    await fbCall("users/" + p.uid, "PUT", await seal(p.key, snapshot()));
+    lastProf = Date.now(); p.at = Date.now(); save(); renderProfile();
+    if(changed){ if(!$("home").hidden) renderHome(); renderGroups(); }
+    profBusy = false;
+    await syncAll(true);
+    return true;
+  }catch(e){ pmsg(fbErr(e), true); return false; }
+  finally{ profBusy = false; }
+}
+function afterWork(){ if(store.profile) syncProfile(true); else syncAll(true); }
+async function profileEnter(mode){
+  if(!cryptoOk()){ pmsg("This browser cannot do the encryption sync needs. Try a current Chrome, Edge or Safari.", true); return; }
+  if(!store.fb){ pmsg("Syncing needs the group server address. Open the invite link your group's creator sent you (or set it up in the Groups tab) on this device first.", true); return; }
+  var name = $("pfName").value.trim(), pass = $("pfPass").value;
+  if(name.length < 2 || name.length > 30){ pmsg("Profile name must be 2 to 30 characters.", true); return; }
+  if(pass.length < 8){ pmsg("Use a profile password of at least 8 characters. It protects your data and cannot be recovered if you forget it.", true); return; }
+  pmsg("Working...", false); $("pfSignIn").disabled = $("pfCreate").disabled = true;
+  try{
+    var dk = await deriveKeys("secplus-profile:", name, pass);
+    var raw = await fbCall("users/" + dk.gid, "GET");
+    var good = false;
+    if(raw && raw.iv && raw.ct) good = !!(await unseal(dk.key, raw));
+    if(mode === "create"){
+      if(raw){ pmsg("A profile with that name and password already exists. Tap Sign in.", true); return; }
+    } else if(!good){ pmsg("No profile found with that name and password. Check both, or tap Create profile.", true); return; }
+    store.profile = {name:name, uid:dk.gid, key:dk.key}; save();
+    $("pfPass").value = ""; pmsg("", false); renderProfile();
+    await syncProfile(true);
+    if(store.profile) pmsg(mode === "create" ? "Profile created. Sign in with the same name and password on your other devices." : "Signed in. Your progress is merged.", false);
+  }catch(e){ pmsg(fbErr(e), true); }
+  finally{ $("pfSignIn").disabled = $("pfCreate").disabled = false; }
+}
+$("pfSignIn").onclick = function(){ profileEnter("in"); };
+$("pfCreate").onclick = function(){ profileEnter("create"); };
+$("pfNow").onclick = async function(){ pmsg("Syncing...", false); var ok = await syncProfile(true); if(ok) pmsg("Synced.", false); };
+$("pfOff").onclick = function(){ store.profile = null; save(); renderProfile(); pmsg("Signed out. Your progress stays on this device.", false); };
+document.addEventListener("visibilitychange", function(){ if(document.visibilityState === "visible") syncProfile(false); });
+setInterval(function(){ if(document.visibilityState === "visible") syncProfile(false); }, 120000);
 
 /* invite link: #s=<server address> */
 function parseInvite(){
@@ -1167,6 +1340,8 @@ function parseInvite(){
 load();
 parseInvite();
 applyLook();
+startupSweep().then(function(){ syncProfile(true); });
+renderProfile();
 renderHome();
 show("home");
 
@@ -1176,7 +1351,7 @@ function copyText(text, done){
   try{ navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(false); }); }catch(e){ done(false); }
 }
 $("bkMake").onclick = function(){
-  var code = btoa(JSON.stringify({v:1, stats:store.stats, rec:store.rec, tick:store.tick, flags:store.flags, acr:store.acr, time:store.time}));
+  var code = btoa(JSON.stringify({v:1, stats:store.stats, rec:store.rec, tick:store.tick, flags:store.flags, acr:store.acr, time:getTime()}));
   var ta = $("bkText"); ta.hidden = false; ta.value = code;
   copyText(code, function(ok){ say("bkMsg", ok ? "Backup code copied. Paste it somewhere safe, like a note to yourself." : "Select the code above and copy it somewhere safe."); if(!ok){ ta.focus(); ta.select(); } });
 };
@@ -1193,8 +1368,8 @@ $("bkLoad").onclick = function(){
     store.stats = st; store.rec = rec; store.tick = o.tick|0;
     store.acr = {}; if(o.acr) for(var ak in o.acr){ var ar = o.acr[ak]; if(ACR_LOOK[ak] || ACR_LIST.some(function(x){ return x.a === ak; })) store.acr[ak] = {n:ar.n|0, c:ar.c|0, s:ar.s|0, w:ar.w ? 1 : 0, l:ar.l|0}; }
     store.flags = {}; if(o.flags) for(var f in o.flags){ if(BYID[f]) store.flags[f] = 1; }
-    store.time = isFinite(o.time) && o.time > 0 ? Math.floor(o.time) : 0;
-    save(); $("bkText").value = ""; $("bkText").hidden = true; $("bkLoad").hidden = true;
+    store.devTime = {}; store.devTime[store.dev] = isFinite(o.time) && o.time > 0 ? Math.floor(o.time) : 0; store.epoch = Date.now();
+    save(); syncProfile(true); $("bkText").value = ""; $("bkText").hidden = true; $("bkLoad").hidden = true;
     renderHome(); say("bkMsg","Progress restored.");
   }catch(e){ say("bkMsg","That code did not work. Copy the whole code and try again."); }
 };
@@ -1266,7 +1441,7 @@ function finishCards(){
   $("drill2").hidden = true; $("weakGo2").hidden = true;
   $("again").textContent = "Another round";
   show("results"); $("again").focus();
-  syncAll(true);
+  afterWork();
 }
 $("cardGo").onclick = startCards;
 $("flip").onclick = flipCard;
@@ -1329,9 +1504,10 @@ setInterval(function(){
   if(document.visibilityState !== "visible") return;
   if($("quiz").hidden && $("cards").hidden) return;
   if(Date.now() - lastAct > 90000) return;
-  store.time += 5; if(store.time % 30 === 0) save();
+  addTime(5); if(getTime() % 30 === 0) save();
 }, 5000);
 document.addEventListener("visibilitychange", function(){ if(document.visibilityState === "hidden") save(); });
 </script>
+
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
 </body></html>
