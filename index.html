@@ -11,7 +11,10 @@
 <meta name="referrer" content="no-referrer">
 <meta name="referrer" content="no-referrer">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-E/GOBQZj5Tky5N6AN9VF1X6w8HtKAxtKGnSty+M2BUQ=' 'sha256-mGBS1nYqmRyr4UXXSHIp7dUOVFt6/ei4UCgKfnSBG4w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="referrer" content="no-referrer">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vYH134slYULirYBsfllup/uVXt4eCP2xkDphbaMweQo=' 'sha256-mGBS1nYqmRyr4UXXSHIp7dUOVFt6/ei4UCgKfnSBG4w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0b0d">
@@ -262,6 +265,50 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .vlink{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 4px;font-size:.75rem;color:var(--fg);text-decoration:none;min-height:28px;background:var(--surface-2)}
 .vlink:hover{border-color:#e02b2b}
 .vplay{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#e02b2b;color:#fff;font-size:.55rem}
+.pwwrap{position:relative;display:block}
+.pwwrap input{width:100%;padding-right:72px}
+.pwshow{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:1px solid var(--line);background:var(--surface-2);color:var(--muted);border-radius:8px;font-size:.75rem;font-weight:600;padding:4px 10px;min-height:30px;min-width:56px}
+.pwshow:hover,.pwshow[aria-pressed="true"]{color:var(--fg);border-color:var(--muted)}
+.flagbtn[aria-pressed="true"]{border-color:var(--lv3);color:var(--lv3);background:var(--lv3-soft)}
+.xnav{display:flex;flex-direction:column;gap:8px}
+.xnavbtn{display:flex;align-items:center;gap:8px;width:100%;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:12px;padding:8px 12px;min-height:42px;font-size:.8125rem;font-weight:600;text-align:left}
+.xnavbtn svg{width:18px;height:18px;color:var(--accent);flex:none}
+.xnavbtn span#xSum{flex:1;min-width:0}
+.xnavbtn .chev{color:var(--muted);transition:transform .15s}
+.xnavbtn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.xpanel{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.xlegend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.6875rem;color:var(--muted)}
+.xlegend span{display:inline-flex;align-items:center;gap:5px}
+.sw{display:inline-block;width:11px;height:11px;border-radius:3px;border:1px solid var(--line)}
+.sw.a{background:var(--accent-soft);border-color:var(--accent)}.sw.u{background:transparent}.sw.f{background:var(--lv3)}.sw.c{border:2px solid var(--fg)}
+.xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:5px;max-height:46vh;overflow:auto;padding:2px}
+.xcell{position:relative;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:7px;min-height:34px;font-size:.75rem;font-weight:600;font-variant-numeric:tabular-nums;padding:0}
+.xcell.a{background:var(--accent-soft);border-color:var(--accent);color:var(--fg)}
+.xcell.f::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--lv3)}
+.xcell.c{outline:2px solid var(--fg);outline-offset:1px}
+.xacts{display:flex;flex-wrap:wrap;gap:8px}
+.xacts .btn{flex:1 1 auto;min-height:38px;font-size:.8125rem}
+.qhead{justify-content:flex-start;flex-wrap:nowrap}
+.qhead .tags{flex:0 1 auto;min-width:0;flex-wrap:nowrap;overflow:hidden}
+.qhead .tags .tag{white-space:nowrap}
+.tline{display:inline-flex;align-items:center;gap:8px;min-width:0;flex:1 1 0;overflow:visible}
+.tline .target{padding:3px 10px;border-radius:999px;font-size:.75rem;line-height:1.4;align-self:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
+.nosavewrap{flex:none}
+.tline .target.full{white-space:normal}
+.qhead:has(.target.full){flex-wrap:wrap}
+.nosavewrap{position:relative;display:inline-flex}
+.nosave{height:24px;min-width:24px;border-radius:999px;border:1px solid var(--bad);padding:0 8px;background:var(--bad-soft);color:var(--bad);font-weight:800;font-size:.75rem;line-height:1;display:inline-grid;place-items:center;cursor:help}
+.nosavetip{display:none;position:absolute;top:calc(100% + 8px);right:-8px;z-index:30;width:min(270px,78vw);background:var(--surface);border:1px solid var(--bad);color:var(--fg);border-radius:10px;padding:9px 11px;font-size:.75rem;line-height:1.45;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.nosavewrap:hover .nosavetip,.nosavewrap.open .nosavetip,.nosave:focus-visible+.nosavetip{display:block}
+.sharerow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.sharerow:last-child{border-bottom:0}
+.sharerow b{display:block;font-size:.875rem}
+.sharerow .hint{display:block;font-size:.75rem}
+.switch{position:relative;flex:none;width:46px;height:26px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);padding:0;transition:background .15s,border-color .15s}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--muted);transition:transform .15s,background .15s}
+.switch[aria-checked="true"]{background:var(--accent);border-color:var(--accent)}
+.switch[aria-checked="true"]::after{transform:translateX(20px);background:#fff}
+.lbhidden,details.lbrow .val.lbhidden{color:var(--muted);font-style:italic;font-weight:500}
 .nlink:hover{filter:brightness(1.1)}
 .mark{background:var(--lv3-soft);color:inherit;border-radius:3px}
 /* leaderboard */
@@ -519,24 +566,19 @@ input[type=text]:focus,input[type=password]:focus,input[type=url]:focus{border-c
       <p class="hint" id="bkMsg">A backup code is a manual copy of your progress. Sync (in the Sync tab) does this automatically across your devices.</p>
       <div class="row"><button class="btn quiet" id="reset" type="button">Reset progress</button><span class="hint" id="resetHint"></span></div>
     </div>
-    <div class="panel stack cpanel c-blue wide" id="lookPanel">
-      <h2>Accent color</h2>
-      <p class="sub">Changes the color of selected buttons, tabs, highlights and progress bars. Saved on this device.</p>
-      <div class="swatches" id="accentPick" role="group" aria-label="Accent color"></div>
-    </div>
   </section>
 
   <section id="sync" hidden>
-    <div class="secbar"><button class="back" type="button" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</button><h2>Sync across devices</h2></div>
+    <div class="secbar"><button class="back" type="button" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</button><h2>Sync Profile</h2></div>
     <div class="notice" id="syncNotice" hidden></div>
     <div class="panel stack">
-      <p class="sub">Optional. A sync account keeps your progress, topic mastery, review list, study time and group the same on your phone and laptop. The app works fine without one; an account is only required to join a study group.</p>
+      <p class="sub">Optional. A Sync Profile keeps your progress, topic mastery, review list, study time and group the same on your phone and laptop. The app works fine without one; a Sync Profile is only required to join a study group.</p>
       <div class="stack" id="pfOut" style="gap:10px">
         <input id="pfName" type="text" maxlength="30" placeholder="Username" autocomplete="username" autocapitalize="none" spellcheck="false" aria-label="Username">
-        <input id="pfPass" type="password" maxlength="64" placeholder="Password (8+ characters)" autocomplete="current-password" aria-label="Password">
-        <p class="warnline">Your password cannot be recovered or reset. Your data is encrypted with it, so if you forget it you will have to make a new account.</p>
-        <div class="row"><button class="btn primary" id="pfCreate" type="button">Create account</button><button class="btn" id="pfSignIn" type="button">Sign in</button></div>
-        <p class="hint">Already have an account from another device? Enter the same username and password and tap Sign in.</p>
+        <div class="pwwrap"><input id="pfPass" type="password" maxlength="64" placeholder="Password (8+ characters)" autocomplete="current-password" aria-label="Password"><button class="pwshow" type="button" data-pw="pfPass" aria-pressed="false" aria-label="Show password">Show</button></div>
+        <p class="warnline">Your password cannot be recovered or reset. Your data is encrypted with it, so if you forget it you will have to make a new Sync Profile.</p>
+        <div class="row"><button class="btn primary" id="pfCreate" type="button">Create Sync Profile</button><button class="btn" id="pfSignIn" type="button">Sign in</button></div>
+        <p class="hint">Already have a Sync Profile from another device? Enter the same username and password and tap Sign in.</p>
       </div>
       <div class="stack" id="pfIn" style="gap:10px" hidden>
         <p id="pfWho" style="font-weight:600"></p>
@@ -544,7 +586,17 @@ input[type=text]:focus,input[type=password]:focus,input[type=url]:focus{border-c
         <p class="hint">On your other devices, open the app and sign in with the same username and password.</p>
       </div>
       <p class="hint" id="pfMsg"></p>
-      <p class="hint">Accounts with no activity for 60 days are deleted from the server. Your progress stays on each device, and signing in again uploads it again.</p>
+      <p class="hint">Sync Profiles with no activity for 60 days are deleted from the server. Your progress stays on each device, and signing in again uploads it again.</p>
+    </div>
+      <div class="panel stack cpanel c-green" id="sharePanel" hidden>
+      <h2>Share with your group</h2>
+      <p class="sub" id="shareSub">Choose which of your stats your study group can see. Anything you turn off is removed from the leaderboard the next time you sync.</p>
+      <div class="stack" id="shareList" style="gap:4px"></div>
+    </div>
+    <div class="panel stack cpanel c-blue" id="lookPanel">
+      <h2>Accent color</h2>
+      <p class="sub">Changes the color of selected buttons, tabs, highlights and progress bars. Saved on this device.</p>
+      <div class="swatches" id="accentPick" role="group" aria-label="Accent color"></div>
     </div>
   </section>
 
@@ -555,7 +607,7 @@ input[type=text]:focus,input[type=password]:focus,input[type=url]:focus{border-c
       <div class="stack" id="grpMine" style="gap:8px"></div>
       <div class="stack" id="grpForm" style="gap:10px">
         <input id="gName" type="text" maxlength="40" placeholder="Group name" autocomplete="off" aria-label="Group name">
-        <input id="gPass" type="password" maxlength="64" placeholder="Group password" autocomplete="off" aria-label="Group password">
+        <div class="pwwrap"><input id="gPass" type="password" maxlength="64" placeholder="Group password" autocomplete="off" aria-label="Group password"><button class="pwshow" type="button" data-pw="gPass" aria-pressed="false" aria-label="Show password">Show</button></div>
         <input id="gUser" type="text" maxlength="20" placeholder="Your username" autocomplete="off" aria-label="Your username">
         <button class="btn primary big" id="gJoin" type="button">Join group</button>
         <p class="hint" id="gMsg"></p>
@@ -593,18 +645,25 @@ input[type=text]:focus,input[type=password]:focus,input[type=url]:focus{border-c
   <section id="quiz" hidden>
     <div class="secbar"><button class="back" type="button" id="qBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</button><span class="label" id="qcount"></span></div>
     <div class="stack" style="gap:10px">
-      <div class="qhead"><span class="tags" id="qtags"></span></div>
+      <div class="qhead"><span class="tags" id="qtags"></span><span class="tline"><span class="target" id="targetLine" hidden></span><span class="nosavewrap" id="noSaveWrap" hidden><button class="nosave" id="noSave" type="button" aria-expanded="false" aria-describedby="noSaveTip" aria-label="Not signed into a Sync Profile">!</button><span class="nosavetip" id="noSaveTip" role="tooltip">Not signed into a Sync Profile. Stats and Progress will NOT be saved</span></span></span></div>
       <div class="prog"><i id="progBar" style="width:0"></i></div>
-      <p class="target" id="targetLine" hidden></p>
       <p class="timer" id="timer" hidden></p>
+      <div class="xnav" id="xNav" hidden>
+        <button class="xnavbtn" id="xNavBtn" type="button" aria-expanded="false" aria-controls="xPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span id="xSum"></span><span class="chev" aria-hidden="true">&#9662;</span></button>
+        <div class="xpanel" id="xPanel" hidden>
+          <div class="xlegend"><span><i class="sw a"></i>Answered</span><span><i class="sw u"></i>Unanswered</span><span><i class="sw f"></i>Flagged</span><span><i class="sw c"></i>Current</span></div>
+          <div class="xgrid" id="xGrid" role="list" aria-label="Jump to a question"></div>
+          <div class="xacts"><button class="btn" id="xNextU" type="button">Next unanswered</button><button class="btn" id="xNextF" type="button">Next flagged</button><button class="btn primary" id="xFinish" type="button">Finish exam</button></div>
+        </div>
+      </div>
     </div>
     <div class="panel stack qpanel">
-      <div class="qmeta"><button class="savebtn" id="saveBtn" type="button" aria-pressed="false"></button><span class="qid" id="qid" title="Question code"></span></div>
+      <div class="qmeta"><button class="savebtn flagbtn" id="flagBtn" type="button" aria-pressed="false" hidden>&#9873; Flag</button><button class="savebtn" id="saveBtn" type="button" aria-pressed="false"></button><span class="qid" id="qid" title="Question code"></span></div>
       <p class="question" id="qtext"></p>
       <div class="opts" id="opts"></div>
     </div>
     <div id="fbArea" aria-live="polite"></div>
-    <p class="keys" id="keyHint">Press <kbd>1</kbd>–<kbd>4</kbd> or <kbd>A</kbd>–<kbd>D</kbd> to answer, <kbd>→</kbd> or <kbd>N</kbd> for next, <kbd>←</kbd> or <kbd>P</kbd> for previous</p>
+    <p class="keys" id="keyHint" data-std="1">Press <kbd>1</kbd>–<kbd>4</kbd> or <kbd>A</kbd>–<kbd>D</kbd> to answer, <kbd>→</kbd> or <kbd>N</kbd> for next, <kbd>←</kbd> or <kbd>P</kbd> for previous</p>
     <div class="actionbar">
       <button class="btn quiet" id="quit" type="button">End quiz</button>
       <button class="btn" id="prevBtn" type="button" hidden>Previous</button>
@@ -626,7 +685,7 @@ input[type=text]:focus,input[type=password]:focus,input[type=url]:focus{border-c
       <span class="hint" id="cTip">Tap the card to flip</span>
     </button>
     <div class="row" style="justify-content:center"><button class="nlink" id="cNote" type="button" hidden></button></div>
-    <p class="keys" id="cKeys"><kbd>Space</kbd> flips, <kbd>←</kbd> missed it, <kbd>→</kbd> got it</p>
+    <p class="keys" id="cKeys"><kbd>Space</kbd> flips back and forth, <kbd>←</kbd> missed it, <kbd>→</kbd> got it</p>
     <div class="actionbar">
       <button class="btn quiet" id="cQuit" type="button">End</button>
       <button class="btn" id="cMiss" type="button" hidden>Missed it</button>
@@ -710,14 +769,14 @@ var THEMES = [["dark","Dark"],["light","Light"]];
 var SIZES = [["S",100],["M",112.5],["L",125]];
 
 function blankStats(){ return {1:{r:0,t:0},2:{r:0,t:0},3:{r:0,t:0},4:{r:0,t:0},5:{r:0,t:0}}; }
-var store = {stats:blankStats(), rec:{}, tick:0, domains:[1,2,3,4,5], len:10, mode:"balanced", diff:1, theme:"dark", size:1, flags:{}, dev:"", devTime:{}, epoch:0, gts:0, profile:null, saved:{}, deck:"acr", pdir:"port", fb:"", fbk:"", auth:null, reg:"", inv:null, sweptAt:0, upg:0, groups:[], terms:"short", deepOpen:true, focus:"all", fdir:"a2m", flen:25, acr:{}};
+var store = {stats:blankStats(), rec:{}, tick:0, domains:[1,2,3,4,5], len:10, mode:"balanced", diff:1, theme:"dark", size:1, flags:{}, dev:"", devTime:{}, epoch:0, gts:0, profile:null, saved:{}, deck:"acr", pdir:"port", fb:"", fbk:"", auth:null, reg:"", inv:null, sweptAt:0, upg:0, groups:[], terms:"short", deepOpen:true, focus:"all", fdir:"a2m", flen:25, acr:{}, share:{a:1,d:1,s:1,m:1,w:1}, shts:0};
 
 function load(){
   try{
     var raw = localStorage.getItem(KEY);
     if(raw){
       var p = JSON.parse(raw);
-      if(p && p.stats && p.rec){ ["stats","rec","tick","domains","len","mode","diff","theme","size","flags","time","fb","groups","terms","deepOpen","focus","fdir","flen","acr","dev","devTime","epoch","gts","profile","time","fbk","auth","reg","inv","sweptAt","upg","saved","deck","pdir","accent","leftAt"].forEach(function(k){ if(own(p, k)) store[k] = p[k]; }); }
+      if(p && p.stats && p.rec){ ["stats","rec","tick","domains","len","mode","diff","theme","size","flags","time","fb","groups","terms","deepOpen","focus","fdir","flen","acr","dev","devTime","epoch","gts","profile","time","fbk","auth","reg","inv","sweptAt","upg","saved","deck","pdir","accent","leftAt","share","shts"].forEach(function(k){ if(own(p, k)) store[k] = p[k]; }); }
     }
   }catch(e){}
   if(!store.flags || typeof store.flags !== "object") store.flags = {};
@@ -728,6 +787,7 @@ function load(){
   for(var dk0 in store.devTime){ if(!/^[0-9a-f]{8,16}$/.test(dk0) || !isFinite(store.devTime[dk0]) || store.devTime[dk0] < 0) delete store.devTime[dk0]; }
   if(!isFinite(store.epoch) || store.epoch < 0) store.epoch = 0;
   if(!isFinite(store.gts) || store.gts < 0) store.gts = 0;
+  store.share = cleanShare(store.share); store.shts = isFinite(store.shts) && store.shts > 0 ? store.shts : 0;
   var pf = store.profile;
   if(pf && pf.uid && !pf.sec) hadOld = true;
   if(!pf || typeof pf.name !== "string" || !/^[0-9a-f]{32}$/.test(pf.sec || "") || !/^[0-9a-f]{16}$/.test(pf.pub || "") || typeof pf.key !== "string") store.profile = null;
@@ -1058,7 +1118,6 @@ function renderStats(){
   var fids = Object.keys(store.flags);
   $("flagPanel").hidden = !fids.length;
   $("flagText").textContent = fids.length + (fids.length === 1 ? " question is" : " questions are") + " reported as having a problem. Copy the list (it includes each question's code) and send it to whoever maintains this app.";
-  renderAccents();
   $("resetHint").textContent = store.profile ? "Reset also clears your synced copy on every device." : "Saved on this device only unless you set up sync.";
 }
 
@@ -1240,7 +1299,11 @@ function begin(opts){
   stopTimer();
   if(run.exam){ run.endAt = Date.now() + EXAM_MIN*60000; timerId = setInterval(tickTimer, 1000); }
   nav("quiz", {replace:cur === "results"});
-  advance();
+  if(run.exam){
+    run.queue.forEach(function(q){ var o = shuffle([q.c].concat(q.w)); run.hist.push({q:q, opts:o, answer:o.indexOf(q.c), picked:-1, flag:false}); run.used.push(q.id); });
+    run.queue = []; run.i = 0; $("xPanel").hidden = true; $("xNavBtn").setAttribute("aria-expanded","false");
+    renderQ();
+  } else advance();
 }
 function startQuiz(mode){
   var m = mode || store.mode;
@@ -1317,7 +1380,8 @@ function renderQ(){
   $("progBar").parentNode.hidden = !run.finite;
   if(run.finite) $("progBar").style.width = (run.i / run.total * 100) + "%";
   var tl = $("targetLine");
-  if(run.mode === "dynamic" && !run.exam && latest){ tl.hidden = false; tl.textContent = targetText(); } else tl.hidden = true;
+  if(run.mode === "dynamic" && !run.exam && latest){ tl.hidden = false; tl.textContent = targetText(); tl.title = tl.textContent; } else tl.hidden = true;
+  $("noSaveWrap").hidden = !!store.profile; $("noSaveWrap").classList.remove("open"); $("noSave").setAttribute("aria-expanded","false");
   $("qid").textContent = q.code; setSave(q);
   tx($("qtext"), q.q);
   $("fbArea").textContent = "";
@@ -1328,9 +1392,78 @@ function renderQ(){
     b.onclick = function(){ choose(k); }; box.appendChild(b);
   });
   $("prevBtn").hidden = run.i === 0;
+  $("flagBtn").hidden = !run.exam; $("xNav").hidden = !run.exam;
+  $("keyHint").textContent = "";
+  if(run.exam){
+    $("keyHint").append("Press 1–4 to pick (you can change it), F to flag, ← → to move");
+    examMarks(e); setFlag(e);
+    var nb = $("nextBtn"); nb.hidden = false; disarm(nb);
+    nb.textContent = run.i < run.total - 1 ? "Next" : "Finish exam";
+    examNav();
+    return;
+  }
+  $("keyHint").append("Press 1–4 or A–D to answer, → or N for next, ← or P for previous");
   if(e.picked >= 0) showAnswered(e, false);
   else $("nextBtn").hidden = true;
 }
+/* ---------- Exam simulation: change answers, flag, jump anywhere ---------- */
+function examAnswered(){ return run.hist.filter(function(x){ return x.picked >= 0; }).length; }
+function examFlagged(){ return run.hist.filter(function(x){ return x.flag; }).length; }
+function examMarks(e){
+  var btns = $("opts").children;
+  for(var j=0;j<btns.length;j++){ btns[j].classList.toggle("sel", j === e.picked); btns[j].setAttribute("aria-pressed", j === e.picked ? "true" : "false"); }
+}
+function setFlag(e){
+  var b = $("flagBtn"); b.setAttribute("aria-pressed", e.flag ? "true" : "false");
+  b.textContent = e.flag ? "\u2691 Flagged" : "\u2691 Flag"; b.title = e.flag ? "Flagged for review (tap to unflag)" : "Flag this question to come back to it";
+}
+function examNav(){
+  var n = examAnswered(), f = examFlagged();
+  $("qcount").textContent = "Question " + (run.i+1) + " of " + run.total;
+  $("xSum").textContent = n + " of " + run.total + " answered" + (f ? " \u00b7 " + f + " flagged" : "");
+  $("progBar").style.width = (n / run.total * 100) + "%";
+  var g = $("xGrid");
+  if(g.children.length !== run.total){
+    g.textContent = "";
+    run.hist.forEach(function(x, k){
+      var c = el("button","xcell", String(k+1)); c.type = "button"; c.setAttribute("role","listitem");
+      c.onclick = function(){ goExam(k, true); }; g.appendChild(c);
+    });
+  }
+  run.hist.forEach(function(x, k){
+    var c = g.children[k];
+    c.className = "xcell" + (x.picked >= 0 ? " a" : "") + (x.flag ? " f" : "") + (k === run.i ? " c" : "");
+    c.setAttribute("aria-label", "Question " + (k+1) + (x.picked >= 0 ? ", answered" : ", unanswered") + (x.flag ? ", flagged" : ""));
+    if(k === run.i) c.setAttribute("aria-current","true"); else c.removeAttribute("aria-current");
+  });
+  var u = run.total - n, fb = $("xFinish"); disarm(fb);
+  fb.textContent = "Finish exam";
+  $("xNextU").disabled = !u; $("xNextF").disabled = !f;
+}
+function goExam(k, close){
+  if(!run || !run.exam || run.over || k < 0 || k >= run.total) return;
+  run.i = k; renderQ();
+  if(close){ $("xPanel").hidden = true; $("xNavBtn").setAttribute("aria-expanded","false"); }
+  $("qtext").scrollIntoView({block:"nearest"});
+}
+function nextWhere(test){
+  for(var s=1;s<=run.total;s++){ var k = (run.i + s) % run.total; if(test(run.hist[k])) return k; }
+  return -1;
+}
+function disarm(b){ if(b.dataset.armed){ b.dataset.armed = ""; clearTimeout(b._t); } }
+/* Two taps to finish: the first says what is still open. */
+function armFinish(b){
+  if(b.dataset.armed === "1"){ disarm(b); finish(); return; }
+  var u = run.total - examAnswered(), f = examFlagged();
+  b.dataset.armed = "1";
+  b.textContent = (u || f) ? (u ? u + " unanswered" : "") + (u && f ? ", " : "") + (f ? f + " flagged" : "") + ". Tap again to finish" : "Tap again to finish";
+  clearTimeout(b._t); b._t = setTimeout(function(){ if(run && !run.over && run.exam) renderQ(); }, 5000);
+}
+$("flagBtn").onclick = function(){ if(!run || !run.exam || run.over) return; var e = run.hist[run.i]; e.flag = !e.flag; setFlag(e); examNav(); };
+$("xNavBtn").onclick = function(){ var p = $("xPanel"); p.hidden = !p.hidden; this.setAttribute("aria-expanded", p.hidden ? "false" : "true"); if(!p.hidden) examNav(); };
+$("xNextU").onclick = function(){ var k = nextWhere(function(x){ return x.picked < 0; }); if(k >= 0) goExam(k, true); };
+$("xNextF").onclick = function(){ var k = nextWhere(function(x){ return x.flag; }); if(k >= 0) goExam(k, true); };
+$("xFinish").onclick = function(){ if(run && run.exam && !run.over) armFinish(this); };
 function showAnswered(e, fresh){
   var q = e.q, k = e.picked, ok = k === e.answer, latest = run.i === run.hist.length - 1;
   var btns = $("opts").children;
@@ -1370,6 +1503,11 @@ function showAnswered(e, fresh){
 }
 function choose(k){
   var e = run.hist[run.i];
+  if(run.exam){
+    if(!e || run.over) return;
+    e.picked = k; run.done = examAnswered(); examMarks(e); examNav();
+    return;
+  }
   if(!e || e.picked >= 0 || run.i !== run.hist.length - 1) return;
   e.picked = k; run.answered = true;
   var q = e.q, ok = (k === e.answer);
@@ -1383,10 +1521,11 @@ function choose(k){
   save();
   $("qcount").textContent = (run.finite ? "Question " + (run.i+1) + " of " + run.total : "Question " + (run.i+1)) + (run.exam ? "" : " · " + run.score + "/" + run.done + " correct");
   showAnswered(e, true);
-  if(run.mode === "dynamic" && !run.exam) $("targetLine").textContent = targetText();
+  if(run.mode === "dynamic" && !run.exam){ $("targetLine").textContent = targetText(); $("targetLine").title = $("targetLine").textContent; }
 }
 function next(){
   if(!run || run.over) return;
+  if(run.exam){ if(run.i < run.total - 1) goExam(run.i + 1); else armFinish($("nextBtn")); return; }
   if(run.i < run.hist.length - 1){ run.i++; renderQ(); return; }
   if(run.hist[run.i].picked < 0) return;
   if(run.finite && run.hist.length >= run.total) finish(); else advance();
@@ -1396,6 +1535,20 @@ function prev(){ if(run && !run.over && run.i > 0){ run.i--; renderQ(); } }
 /* ---------- Results ---------- */
 function finish(){
   stopTimer(); run.over = true;
+  if(run.exam){
+    run.score = 0; run.done = 0; run.wrong = []; run.per = blankStats();
+    run.hist.forEach(function(e){
+      var q = e.q; run.per[q.d].t++;
+      if(e.picked < 0) return;
+      var ok = e.picked === e.answer; run.done++;
+      store.stats[q.d].t++; store.tick++;
+      var r = store.rec[q.id] || (store.rec[q.id] = {n:0,c:0,s:0,w:0,l:0});
+      r.n++; r.l = store.tick;
+      if(ok){ run.score++; run.per[q.d].r++; store.stats[q.d].r++; r.c++; r.s++; r.w = 0; }
+      else { run.wrong.push(q); r.s = 0; r.w = 1; }
+    });
+    save();
+  }
   var total = run.exam ? run.total : run.done, s = run.score, p = pct(s,total);
   var unans = run.exam ? run.total - run.done : 0;
   $("resLabel").textContent = run.label + " complete";
@@ -1450,7 +1603,15 @@ $("prevBtn").onclick = prev;
 $("savedGo").onclick = startSaved;
 $("savedClear").onclick = function(){ var b = this; if(b.dataset.armed !== "1"){ b.dataset.armed = "1"; b.textContent = "Tap again to clear"; setTimeout(function(){ b.dataset.armed = ""; b.textContent = "Clear list"; }, 4000); return; } b.dataset.armed = ""; b.textContent = "Clear list"; store.saved = {}; save(); renderStats(); };
 $("toHome").onclick = function(){ $("again").textContent = "Another quiz"; stopTimer(); hist = []; renderHome(); show("home"); };
-function quitQuiz(){ if(run && run.kind !== "cards" && run.done > 0 && !run.over) finish(); else { run = null; leaveRun(); } }
+function quitQuiz(){
+  if(run && run.exam && !run.over){
+    var b = $("quit");
+    if(b.dataset.armed !== "1"){ b.dataset.armed = "1"; b.textContent = "Tap again to end exam"; b.scrollIntoView({block:"nearest"}); clearTimeout(b._t); b._t = setTimeout(function(){ disarm(b); b.textContent = "End quiz"; }, 4000); return; }
+    disarm(b); b.textContent = "End quiz";
+    if(examAnswered()) finish(); else { run = null; leaveRun(); }
+    return;
+  }
+  if(run && run.kind !== "cards" && run.done > 0 && !run.over) finish(); else { run = null; leaveRun(); } }
 $("quit").onclick = quitQuiz;
 $("qBack").onclick = quitQuiz;
 $("themeBtn").onclick = function(){
@@ -1474,6 +1635,13 @@ document.addEventListener("keydown", function(e){
   if(e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
   if(k === "arrowleft" || k === "p"){ e.preventDefault(); prev(); return; }
   var en = run.hist && run.hist[run.i];
+  if(run.exam && !run.over){
+    var xi = "1234".indexOf(k); if(xi < 0) xi = "abcd".indexOf(k);
+    if(xi >= 0 && en && xi < en.opts.length){ e.preventDefault(); choose(xi); }
+    else if(k === "f"){ e.preventDefault(); $("flagBtn").click(); }
+    else if(k === "arrowright" || k === "n"){ e.preventDefault(); next(); }
+    return;
+  }
   if(en && en.picked < 0){
     var idx = "1234".indexOf(k); if(idx < 0) idx = "abcd".indexOf(k);
     if(idx >= 0 && idx < en.opts.length){ e.preventDefault(); choose(idx); }
@@ -1644,10 +1812,40 @@ async function ensureDev(force){
   store.reg = tag; save();
 }
 
+/* ----- what you share with your group ----- */
+var SHARE = [
+  ["a", "Overall accuracy and questions answered", "Puts you on the Accuracy, Correct and Answered leaderboards."],
+  ["d", "Accuracy in each domain", "Your D1 to D5 accuracy bars when someone taps your name."],
+  ["s", "Study time", "Puts you on the Study time leaderboard."],
+  ["m", "Mastered questions", "Puts you on the Mastered leaderboard."],
+  ["w", "Weakest topics", "Your five weakest topics, so the group can help."]
+];
+function cleanShare(s){ var o = {}; SHARE.forEach(function(x){ o[x[0]] = s && typeof s === "object" && own(s, x[0]) ? (s[x[0]] ? 1 : 0) : 1; }); return o; }
+function renderShare(){
+  var g = store.groups[0], p = $("sharePanel");
+  p.hidden = !(store.profile && g);
+  if(p.hidden) return;
+  $("shareSub").textContent = "Choose which of your stats " + g.name + " can see. Your username always shows. Anything you turn off is taken off the leaderboard right away.";
+  var box = $("shareList"); box.textContent = "";
+  SHARE.forEach(function(x){
+    var row = el("div","sharerow"), lab = el("div","");
+    var id = "share-" + x[0], b = el("b","",x[1]); b.id = id;
+    lab.appendChild(b); lab.appendChild(el("span","hint",x[2]));
+    var sw = el("button","switch"); sw.type = "button"; sw.setAttribute("role","switch");
+    sw.setAttribute("aria-checked", store.share[x[0]] ? "true" : "false"); sw.setAttribute("aria-labelledby", id);
+    sw.onclick = function(){
+      store.share[x[0]] = store.share[x[0]] ? 0 : 1; store.shts = Date.now(); save();
+      sw.setAttribute("aria-checked", store.share[x[0]] ? "true" : "false");
+      syncProfile(true); var gg = store.groups[0]; if(gg) pushGroup(gg).catch(function(){});
+    };
+    row.appendChild(lab); row.appendChild(sw); box.appendChild(row);
+  });
+}
+
 /* ----- profile snapshot and merge ----- */
 function snapshot(){
   var g = store.groups[0] || null;
-  return {v:2, epoch:store.epoch, rec:store.rec, tick:store.tick, dev:store.devTime, acr:store.acr, flags:store.flags, saved:store.saved, gts:store.gts,
+  return {v:2, epoch:store.epoch, rec:store.rec, tick:store.tick, dev:store.devTime, acr:store.acr, flags:store.flags, saved:store.saved, gts:store.gts, share:store.share, shts:store.shts,
     group: g ? {name:g.name, pass:g.pass || "", gid:g.gid, key:g.key, mid:g.mid, user:g.user, v:2} : null};
 }
 function safeNum(x){ x = +x; return isFinite(x) && x >= 0 ? Math.floor(x) : 0; }
@@ -1682,6 +1880,7 @@ function mergeRemote(o){
     store.tick = Math.max(store.tick, safeNum(o.tick));
   }
   if(re >= store.epoch) recomputeStats();
+  if(safeNum(o.shts) > store.shts && o.share){ store.share = cleanShare(o.share); store.shts = safeNum(o.shts); }
   var gts = safeNum(o.gts);
   var adopt = !store.groups.length && validGroup(o.group) && gts >= (safeNum(store.leftAt) || 0);
   if(gts > store.gts || adopt){
@@ -1701,6 +1900,7 @@ function renderProfile(){
   var p = store.profile;
   $("pfOut").hidden = !!p; $("pfIn").hidden = !p;
   if(p) $("pfWho").textContent = "Signed in as " + p.name + (p.at ? " · last synced " + new Date(p.at).toLocaleTimeString([], {hour:"numeric", minute:"2-digit"}) : "");
+  renderShare(); renderAccents();
   if(!p && !hasServer() && !$("pfMsg").textContent) pmsg("Sync is not set up in this copy of the app yet. Everything else works without it.", false);
 }
 async function putProfile(p){
@@ -1744,7 +1944,7 @@ async function profileEnter(mode){
     var taken = typeof owner === "string" && /^[0-9a-f]{16}$/.test(owner) && !!(await fbCall("ut/" + owner, "GET"));
     var p;
     if(mode === "create"){
-      if(raw){ pmsg("You already have an account with that username and password. Tap Sign in.", true); return; }
+      if(raw){ pmsg("You already have a Sync Profile with that username and password. Tap Sign in.", true); return; }
       if(taken){ pmsg("That username is taken. Pick another one.", true); return; }
       p = {name:name, sec:dk.id, key:dk.key, pub:rid(8)};
       store.profile = p;
@@ -1753,16 +1953,16 @@ async function profileEnter(mode){
       await fbCall("names/" + nameKey(name), "PUT", p.pub);
     } else {
       if(!raw || !(await unseal(dk.key, raw))){
-        pmsg(taken ? "Wrong password for that username. Passwords cannot be recovered." : "No account with that username. Check the spelling, or tap Create account. (Accounts unused for 60 days are deleted.)", true); return;
+        pmsg(taken ? "Wrong password for that username. Passwords cannot be recovered." : "No Sync Profile with that username. Check the spelling, or tap Create Sync Profile. (Sync Profiles unused for 60 days are deleted.)", true); return;
       }
       p = {name:name, sec:dk.id, key:dk.key, pub:ptr};
       store.profile = p;
     }
     store.reg = ""; save();
-    $("pfPass").value = "";
+    $("pfPass").value = ""; hidePasswords();
     await syncProfile(true);
     if(!store.profile) return;
-    pmsg(mode === "create" ? "Account created. Sign in with the same username and password on your other devices." : "Signed in. Your progress is merged.", false);
+    pmsg(mode === "create" ? "Sync Profile created. Sign in with the same username and password on your other devices." : "Signed in. Your progress is merged.", false);
     syncNote("");
     renderProfile();
     if(store.inv && store.inv.g && !store.groups.length){
@@ -1833,14 +2033,21 @@ function myPayload(user){
   var tr = 0, tt = 0, d = {};
   [1,2,3,4,5].forEach(function(k){ tr += store.stats[k].r; tt += store.stats[k].t; d[k] = [store.stats[k].r, store.stats[k].t]; });
   var w = weakGroups().slice(0,5).map(function(x){ return [x.name, Math.round(x.c/x.n*100), x.n]; });
-  return {u:user, ts:Date.now(), a:tt, c:tr, s:Math.floor(getTime()), m:masteredCount(), d:d, w:w};
+  var sh = store.share, o = {u:user, ts:Date.now(), h:{}};
+  if(sh.a){ o.a = tt; o.c = tr; } else o.h.a = 1;
+  if(sh.d) o.d = d; else o.h.d = 1;
+  if(sh.s) o.s = Math.floor(getTime()); else o.h.s = 1;
+  if(sh.m) o.m = masteredCount(); else o.h.m = 1;
+  if(sh.w) o.w = w; else o.h.w = 1;
+  return o;
 }
 function cleanMember(o, mid){
   if(!o || typeof o.u !== "string") return null;
   var d = {}; [1,2,3,4,5].forEach(function(k){ var p = o.d && Array.isArray(o.d[k]) ? o.d[k] : [0,0]; d[k] = [safeNum(p[0]), safeNum(p[1])]; });
   var w = Array.isArray(o.w) ? o.w.slice(0,5).filter(Array.isArray).map(function(x){ return [String(x[0]).slice(0,60), safeNum(x[1]), safeNum(x[2])]; }) : [];
   var a = safeNum(o.a), c = Math.min(safeNum(o.c), a);
-  return {id:mid, u:o.u.slice(0,24), ts:safeNum(o.ts), a:a, c:c, s:safeNum(o.s), m:Math.min(safeNum(o.m), BANK.length), d:d, w:w};
+  var h = {}; if(o.h && typeof o.h === "object") SHARE.forEach(function(x){ if(o.h[x[0]]) h[x[0]] = 1; });
+  return {id:mid, u:o.u.slice(0,24), ts:safeNum(o.ts), a:a, c:c, s:safeNum(o.s), m:Math.min(safeNum(o.m), BANK.length), d:d, w:w, h:h};
 }
 async function pushGroup(g, retried){
   if(!store.profile) return;
@@ -1872,7 +2079,7 @@ function renderGroups(){
     : !hasServer()
       ? "Groups are not set up in this copy of the app yet."
       : !store.profile
-        ? "Joining or creating a group needs a sync account first (Sync tab)."
+        ? "Joining or creating a group needs a Sync Profile first (Sync tab)."
         : "Enter the group name and password to join. If you opened an invite link, they are already filled in.";
   if(store.profile && !$("gUser").value) $("gUser").value = store.profile.name;
   $("grpSetup").hidden = builtIn();
@@ -1900,7 +2107,7 @@ function needProfile(mode){
   var name = $("gName").value.trim(), pass = $("gPass").value;
   if(name) store.inv = {g:name.slice(0,40), p:pass.slice(0,64), mode:mode === "create" ? "create" : "join"};
   save();
-  syncNote("A sync account is required before you can join or create a group. Create one here (or sign in), and you will go straight back to your group with the details filled in.");
+  syncNote("A Sync Profile is required before you can join or create a group. Create one here (or sign in), and you will go straight back to your group with the details filled in.");
   nav("sync");
 }
 async function enterGroup(mode){
@@ -1934,7 +2141,7 @@ async function enterGroup(mode){
     var g = {name:name, pass:pass, gid:dk.id, key:dk.key, mid:rid(8), user:user, v:2};
     await pushGroup(g);
     store.groups = [g]; store.gts = Date.now(); store.inv = null; save(); syncProfile(true);
-    $("gPass").value = ""; gmsg("", false);
+    $("gPass").value = ""; gmsg("", false); hidePasswords();
     openGroup(g);
   }catch(e){ gmsg(fbErr(e), true); }
   finally{ $("gJoin").disabled = $("gCreate").disabled = false; }
@@ -1946,7 +2153,7 @@ async function openGroupsTab(){
   nav("groups");
   if(!hasServer()){ $("grpAdmin").hidden = false; $("grpSetup").open = true; renderGroups(); return; }
   /* signed in but no group on this device yet: ask the account before showing the join form */
-  $("grpText").textContent = "Checking your account for a group...";
+  $("grpText").textContent = "Checking your Sync Profile for a group...";
   $("grpForm").hidden = true; $("grpMore").hidden = true; $("grpMine").textContent = "";
   for(var w=0; profBusy && w<50; w++) await new Promise(function(r){ setTimeout(r, 200); });
   try{ await syncProfile(true); }catch(e){}
@@ -2011,7 +2218,7 @@ function parseInvite(){
 function afterInvite(){
   if(!invited) return;
   if(!store.profile){
-    syncNote("You opened a group invite. A sync account is required before joining a group: create one here (or sign in), then you will go straight to the group with its name and password filled in.");
+    syncNote("You opened a group invite. A Sync Profile is required before joining a group: create one here (or sign in), then you will go straight to the group with its name and password filled in.");
     nav("sync");
   } else nav("groups");
 }
@@ -2182,7 +2389,9 @@ async function refreshGroup(push){
     renderBoard();
   }catch(e){ $("gSync").textContent = fbErr(e); }
 }
+function boardHidden(m){ return board === "time" ? !!m.h.s : board === "mas" ? !!m.h.m : !!m.h.a; }
 function metric(m){
+  if(boardHidden(m)) return -2;
   if(board === "acc") return m.a >= MIN_ACC ? m.c / m.a : -1;
   if(board === "cor") return m.c;
   if(board === "time") return m.s;
@@ -2190,6 +2399,7 @@ function metric(m){
   return m.a;
 }
 function metricText(m){
+  if(boardHidden(m)) return "hidden";
   if(board === "acc") return m.a >= MIN_ACC ? pct(m.c, m.a) + "%" : (m.a + "/" + MIN_ACC);
   if(board === "cor") return String(m.c);
   if(board === "time") return fmtTime(m.s);
@@ -2209,7 +2419,7 @@ function renderBoard(){
     x.onclick = function(){ board = b[0]; renderBoard(); }; bs.appendChild(x);
   });
   var mid = curGroup ? curGroup.mid : "";
-  var ta = 0, tc = 0, ts = 0; members.forEach(function(m){ ta += m.a; tc += m.c; ts += m.s; });
+  var ta = 0, tc = 0, ts = 0; members.forEach(function(m){ if(!m.h.a){ ta += m.a; tc += m.c; } if(!m.h.s) ts += m.s; });
   var ch = $("gChips"); ch.textContent = "";
   [[members.length, members.length === 1 ? "member" : "members"], [tc, "correct together"], [ta ? pct(tc, ta) + "%" : "-", "group accuracy"]].forEach(function(c){
     var d = el("div","gchip"); d.appendChild(el("b","",String(c[0]))); d.appendChild(el("span","hint",c[1])); ch.appendChild(d);
@@ -2238,12 +2448,19 @@ function renderBoard(){
     s.appendChild(el("span","rk" + (i < 3 && metric(m) > 0 ? " r" + (i+1) : ""), String(i+1)));
     s.appendChild(avatar(m.u));
     s.appendChild(el("span","who", m.u + (m.id === mid ? " (you)" : "")));
-    s.appendChild(el("span","val", metricText(m)));
+    s.appendChild(el("span","val" + (boardHidden(m) ? " lbhidden" : ""), metricText(m)));
     var tr = el("span","lbtrack"), fi = el("i",""); fi.style.width = (best > 0 ? Math.max(0, metric(m)) / best * 100 : 0) + "%"; tr.appendChild(fi); s.appendChild(tr);
     d.appendChild(s);
     var body = el("div","bars");
-    body.appendChild(el("p","hint", m.a + " answered · " + m.c + " correct · " + fmtTime(m.s) + " studied · " + m.m + " mastered" + (m.ts ? " · last synced " + new Date(m.ts).toLocaleDateString() : "")));
-    [1,2,3,4,5].forEach(function(k){ var p = m.d[k]; if(p[1]) body.appendChild(bar("D" + k + " " + DOMAINS[k], p[0], p[1], pct(p[0],p[1]) + "% (" + p[1] + ")", p[1] >= 5 ? level(p[0]/p[1]) : "")); });
+    var parts = [];
+    if(!m.h.a) parts.push(m.a + " answered", m.c + " correct");
+    if(!m.h.s) parts.push(fmtTime(m.s) + " studied");
+    if(!m.h.m) parts.push(m.m + " mastered");
+    if(m.ts) parts.push("last synced " + new Date(m.ts).toLocaleDateString());
+    body.appendChild(el("p","hint", parts.join(" · ")));
+    var hid = SHARE.filter(function(x){ return m.h[x[0]]; }).map(function(x){ return x[1].toLowerCase(); });
+    if(hid.length) body.appendChild(el("p","hint lbhidden", (m.id === mid ? "You are" : m.u + " is") + " not sharing: " + hid.join(", ") + "."));
+    if(!m.h.d) [1,2,3,4,5].forEach(function(k){ var p = m.d[k]; if(p[1]) body.appendChild(bar("D" + k + " " + DOMAINS[k], p[0], p[1], pct(p[0],p[1]) + "% (" + p[1] + ")", p[1] >= 5 ? level(p[0]/p[1]) : "")); });
     if(m.w.length) body.appendChild(el("p","hint","Weakest topics: " + m.w.map(function(x){ return x[0] + " " + x[1] + "%"; }).join(", ")));
     d.appendChild(body); box.appendChild(d);
   });
@@ -2339,8 +2556,15 @@ function startCards(){
   run = {kind:"cards", mode:"cards", done:0, wrong:[], qs:[], exam:false};
   nav("cards", {replace:cur === "results"}); renderCard();
 }
-function renderCard(){
+function showFront(){
   var a = fc.deck[fc.i]; fc.flipped = false;
+  $("cSide").textContent = a.side1;
+  $("cMain").textContent = a.f; $("cSub").textContent = "";
+  $("cTip").hidden = false; $("cTip").textContent = fc.seen ? "Tap to see the answer again" : "Tap the card to flip";
+  $("flip").classList.remove("back");
+}
+function renderCard(){
+  var a = fc.deck[fc.i]; fc.flipped = false; fc.seen = false;
   $("cCount").textContent = "Card " + (fc.i+1) + " of " + fc.deck.length;
   $("cBar").style.width = (fc.i / fc.deck.length * 100) + "%";
   var tg = $("cTags"); tg.textContent = "";
@@ -2355,18 +2579,19 @@ function renderCard(){
   $("flip").focus();
 }
 function flipCard(){
-  if(!fc || fc.flipped) return;
-  var a = fc.deck[fc.i]; fc.flipped = true;
+  if(!fc) return;
+  if(fc.flipped){ showFront(); return; }
+  var a = fc.deck[fc.i]; fc.flipped = true; fc.seen = true;
   $("cSide").textContent = a.side2;
   $("cMain").textContent = a.b;
   $("cSub").textContent = a.m;
   if(a.sec && NOTE_TITLE[a.sec]){ $("cNote").hidden = false; $("cNote").textContent = "Read the notes: " + NOTE_TITLE[a.sec]; }
-  $("cTip").hidden = true;
+  $("cTip").hidden = false; $("cTip").textContent = "Tap to flip back";
   $("flip").classList.add("back");
   $("cMiss").hidden = false; $("cGot").hidden = false;
 }
 function gradeCard(ok){
-  if(!fc || !fc.flipped) return;
+  if(!fc || !fc.seen) return;
   var a = fc.deck[fc.i]; store.tick++;
   var r = store.acr[a.a] || (store.acr[a.a] = {n:0,c:0,s:0,w:0,l:0});
   r.n++; r.l = store.tick;
@@ -2401,9 +2626,9 @@ $("termBtn").onclick = toggleTerms; $("termBtn2").onclick = toggleTerms;
 document.addEventListener("keydown", function(e){
   if($("cards").hidden || !fc || e.ctrlKey || e.metaKey || e.altKey) return;
   var k = e.key;
-  if(!fc.flipped && (k === " " || k === "Enter" || k === "ArrowUp" || k === "ArrowDown")){ e.preventDefault(); flipCard(); }
-  else if(fc.flipped && (k === "ArrowRight" || k === "2")){ e.preventDefault(); gradeCard(true); }
-  else if(fc.flipped && (k === "ArrowLeft" || k === "1")){ e.preventDefault(); gradeCard(false); }
+  if(k === " " || k === "Enter" || k === "ArrowUp" || k === "ArrowDown"){ e.preventDefault(); flipCard(); }
+  else if(fc.seen && (k === "ArrowRight" || k === "2")){ e.preventDefault(); gradeCard(true); }
+  else if(fc.seen && (k === "ArrowLeft" || k === "1")){ e.preventDefault(); gradeCard(false); }
 });
 
 /* ---------- Topic mastery ---------- */
@@ -2480,6 +2705,28 @@ if(store.upg){
 }
 afterInvite();
 startup();
+
+/* Show or hide a password while typing it. */
+Array.prototype.forEach.call(document.querySelectorAll(".pwshow"), function(b){
+  b.onclick = function(){
+    var inp = $(b.dataset.pw); if(!inp) return;
+    var show = inp.type === "password";
+    inp.type = show ? "text" : "password";
+    b.textContent = show ? "Hide" : "Show";
+    b.setAttribute("aria-pressed", show ? "true" : "false");
+    b.setAttribute("aria-label", show ? "Hide password" : "Show password");
+    inp.focus();
+  };
+});
+function hidePasswords(){
+  Array.prototype.forEach.call(document.querySelectorAll(".pwshow"), function(b){
+    var inp = $(b.dataset.pw); if(inp && inp.type !== "password"){ inp.type = "password"; b.textContent = "Show"; b.setAttribute("aria-pressed","false"); b.setAttribute("aria-label","Show password"); }
+  });
+}
+
+$("noSave").onclick = function(e){ e.stopPropagation(); var w = $("noSaveWrap"), open = !w.classList.contains("open"); w.classList.toggle("open", open); this.setAttribute("aria-expanded", open ? "true" : "false"); };
+document.addEventListener("click", function(){ var w = $("noSaveWrap"); if(w.classList.contains("open")){ w.classList.remove("open"); $("noSave").setAttribute("aria-expanded","false"); } });
+$("targetLine").onclick = function(){ this.classList.toggle("full"); };
 </script>
 
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
