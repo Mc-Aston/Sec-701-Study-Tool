@@ -7,7 +7,8 @@
 <meta name="referrer" content="no-referrer">
 <meta name="referrer" content="no-referrer">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YgT3tZET0AMcbiuJ66ws/4xgWVM+VG3V+obxkAnwMxU=' 'sha256-mGBS1nYqmRyr4UXXSHIp7dUOVFt6/ei4UCgKfnSBG4w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-moIfASZ67s9WSOqjpjOSEvv4hvvidxXGL/cqbSM3rzw=' 'sha256-mGBS1nYqmRyr4UXXSHIp7dUOVFt6/ei4UCgKfnSBG4w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0b0d">
@@ -1082,20 +1083,23 @@ function renderNotes(){
   var rb = el("button","dpill","Docs"); rb.type = "button"; rb.title = "Reference documents"; rb.onclick = function(){ jumpNote("refs"); }; toc.appendChild(rb);
   var rp = el("div","panel stack ndom"); rp.id = "n-refs";
   rp.appendChild(el("h2","","Reference documents"));
-  rp.appendChild(el("p","sub","Your class's study documents. They open in Google Drive, and whether someone can view or download them depends on how the owner shared them."));
+  rp.appendChild(el("p","sub","Your class's study documents as PDFs. Tap one to open or download it."));
   var ul = el("div","refs");
   REFDOCS.forEach(function(r){
-    var a = el("a","refdoc"); a.href = r[1]; a.target = "_blank"; a.rel = "noopener noreferrer";
-    a.appendChild(el("b","",r[0])); a.appendChild(el("span","hint",r[2] + " \u00b7 opens in Google Drive"));
+    var a = el("a","refdoc"); a.href = r[1]; a.target = "_blank"; a.rel = "noopener"; a.setAttribute("download", r[1].split("/").pop());
+    a.appendChild(el("b","",r[0])); a.appendChild(el("span","hint",r[2] + " \u00b7 download"));
     ul.appendChild(a);
   });
   rp.appendChild(ul); body.appendChild(rp);
 }
 var REFDOCS = [
-  ["Security+ Study Notes and Concepts Overview", "https://drive.google.com/file/d/1e3dFQFpRKTMaRlCBTgAXOkkitcMMwWhT/view?usp=sharing", "PDF, 26 pages"],
-  ["Security+ All 5 Domains (Intellectual Point)", "https://drive.google.com/file/d/1kK2xXSO9vJMAFEVhNWe5mKXYllVwEFUJ/view?usp=sharing", "PDF"],
-  ["Security+ Review Concepts (September 2026)", "https://drive.google.com/file/d/1cllznLpqIBcRrBJeyjmiyoURT6jQatIC/view?usp=sharing", "PDF"],
-  ["Security+ Notes (November 2026)", "https://drive.google.com/file/d/19a5c2cWu_tzv-k7R7xSFofqfkMzWqh8t/view?usp=sharing", "PDF"]
+  ["CompTIA Security+ Illustrated Review (all highlighted)", "docs/CompTIA_Security_Plus_Illustrated_All_Highlighted.pdf", "PDF, 63 pages, 12 MB"],
+  ["Security+ Study Notes and Concepts Overview", "docs/Security_Plus_Study_Notes_and_Concepts_Overview.pdf", "PDF, 26 pages, 250 KB"],
+  ["Security+ Notes (November 2026)", "docs/Security_Plus_Notes_Nov_2026.pdf", "PDF, 115 KB"],
+  ["Documents, Policies, Agreements and Frameworks", "docs/Security_Plus_701_Documents_Policies_Agreements_Frameworks.pdf", "PDF, quick study"],
+  ["Frameworks Quick Study", "docs/Security_Plus_701_Frameworks_Quick_Study.pdf", "PDF, quick study"],
+  ["ISO 27000 and SOC Quick Study", "docs/Security_Plus_701_ISO_27000_SOC_Quick_Study.pdf", "PDF, quick study"],
+  ["Security Controls Quick Study", "docs/Security_Plus_701_Security_Controls_Quick_Study.pdf", "PDF, quick study"]
 ];
 function jumpNote(id){
   var n = $("n-" + id); if(!n) return;
