@@ -8,7 +8,8 @@
 <meta name="referrer" content="no-referrer">
 <meta name="referrer" content="no-referrer">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-moIfASZ67s9WSOqjpjOSEvv4hvvidxXGL/cqbSM3rzw=' 'sha256-mGBS1nYqmRyr4UXXSHIp7dUOVFt6/ei4UCgKfnSBG4w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k3R8SrnJE+pYmlKBcJV41Ozef4oGYOI1l/gpWoLLcJ8=' 'sha256-mGBS1nYqmRyr4UXXSHIp7dUOVFt6/ei4UCgKfnSBG4w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0b0d">
@@ -379,6 +380,11 @@ input[type=text]:focus,input[type=password]:focus,input[type=url]:focus{border-c
 .refdoc{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--fg);text-decoration:none;transition:border-color .15s,transform .15s}
 .refdoc:hover{border-color:var(--accent);transform:translateY(-1px)}
 .refdoc b{color:var(--accent)}
+
+/* selectors: equal columns, labels centered, fit on small phones */
+.seg{display:flex;width:100%}
+.seg button{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2;padding:8px 6px;overflow-wrap:normal;word-break:normal;hyphens:none}
+@media (max-width:420px){ .opts-row .field{width:100%} .seg button{font-size:.8125rem;padding:8px 2px;letter-spacing:-.01em} .panel{padding:16px 14px} }
 </style>
 
 <main>
@@ -702,7 +708,7 @@ function load(){
     var raw = localStorage.getItem(KEY);
     if(raw){
       var p = JSON.parse(raw);
-      if(p && p.stats && p.rec){ ["stats","rec","tick","domains","len","mode","diff","theme","size","flags","time","fb","groups","terms","deepOpen","focus","fdir","flen","acr","dev","devTime","epoch","gts","profile","time","fbk","auth","reg","inv","sweptAt","upg","saved","deck","pdir","accent"].forEach(function(k){ if(own(p, k)) store[k] = p[k]; }); }
+      if(p && p.stats && p.rec){ ["stats","rec","tick","domains","len","mode","diff","theme","size","flags","time","fb","groups","terms","deepOpen","focus","fdir","flen","acr","dev","devTime","epoch","gts","profile","time","fbk","auth","reg","inv","sweptAt","upg","saved","deck","pdir","accent","leftAt"].forEach(function(k){ if(own(p, k)) store[k] = p[k]; }); }
     }
   }catch(e){}
   if(!store.flags || typeof store.flags !== "object") store.flags = {};
@@ -1654,7 +1660,8 @@ function mergeRemote(o){
   }
   if(re >= store.epoch) recomputeStats();
   var gts = safeNum(o.gts);
-  if(gts > store.gts || (gts === store.gts && !store.groups.length && o.group)){
+  var adopt = !store.groups.length && validGroup(o.group) && gts >= (safeNum(store.leftAt) || 0);
+  if(gts > store.gts || adopt){
     var rg = o.group;
     store.groups = validGroup(rg) ? [{name:rg.name.slice(0,40), pass:(rg.pass || "").slice(0,64), gid:rg.gid, key:rg.key, mid:rg.mid, user:rg.user.slice(0,20), v:2}] : [];
     store.gts = gts;
@@ -1691,7 +1698,7 @@ async function syncProfile(force){
     await ensureDev(!raw);
     lastProf = Date.now(); p.at = Date.now(); save();
     if(!$("sync").hidden) renderProfile();
-    if(changed) renderCurrent();
+    if(changed){ if(store.groups.length && cur === "groups") openGroup(store.groups[0]); else renderCurrent(); }
     profBusy = false;
     await syncAll(true);
     return true;
@@ -1776,7 +1783,7 @@ async function dropGroup(gid, all){
   }catch(e){}
 }
 function forgetGroup(note){
-  store.groups = []; store.gts = Date.now(); save(); syncProfile(true); curGroup = null; clearInterval(grpTimer);
+  store.groups = []; store.gts = Date.now(); store.leftAt = store.gts; save(); syncProfile(true); curGroup = null; clearInterval(grpTimer);
   nav("groups", {replace:cur === "group"}); gmsg(note, false);
 }
 async function startup(){
@@ -1909,12 +1916,20 @@ async function enterGroup(mode){
   }catch(e){ gmsg(fbErr(e), true); }
   finally{ $("gJoin").disabled = $("gCreate").disabled = false; }
 }
-function openGroupsTab(){
+async function openGroupsTab(){
   stopTimer();
   if(store.groups.length){ openGroup(store.groups[0]); return; }
   if(hasServer() && !store.profile){ needProfile(); return; }
   nav("groups");
-  if(!hasServer()){ $("grpAdmin").hidden = false; $("grpSetup").open = true; renderGroups(); }
+  if(!hasServer()){ $("grpAdmin").hidden = false; $("grpSetup").open = true; renderGroups(); return; }
+  /* signed in but no group on this device yet: ask the account before showing the join form */
+  $("grpText").textContent = "Checking your account for a group...";
+  $("grpForm").hidden = true; $("grpMore").hidden = true; $("grpMine").textContent = "";
+  for(var w=0; profBusy && w<50; w++) await new Promise(function(r){ setTimeout(r, 200); });
+  try{ await syncProfile(true); }catch(e){}
+  if(cur !== "groups") return;
+  if(store.groups.length){ openGroup(store.groups[0]); return; }
+  renderGroups();
 }
 $("grpMore").onclick = function(){
   var a = $("grpAdmin"); a.hidden = !a.hidden;
