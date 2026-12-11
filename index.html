@@ -6,7 +6,8 @@
 <meta name="referrer" content="no-referrer">
 <meta name="referrer" content="no-referrer">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+yRz1raxeSSUCTKWkD9aFvjx4HDdahMSjMeH0o1eT2M=' 'sha256-mGBS1nYqmRyr4UXXSHIp7dUOVFt6/ei4UCgKfnSBG4w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YgT3tZET0AMcbiuJ66ws/4xgWVM+VG3V+obxkAnwMxU=' 'sha256-mGBS1nYqmRyr4UXXSHIp7dUOVFt6/ei4UCgKfnSBG4w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0b0d">
@@ -372,6 +373,11 @@ input[type=text]:focus,input[type=password]:focus,input[type=url]:focus{border-c
 .swatch[aria-pressed="true"]::before{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--fg)}
 .swname{font-size:.75rem;color:var(--muted);font-weight:600}
 .swatch[aria-pressed="true"] .swname{color:var(--fg)}
+
+.refs{display:flex;flex-direction:column;gap:8px}
+.refdoc{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--fg);text-decoration:none;transition:border-color .15s,transform .15s}
+.refdoc:hover{border-color:var(--accent);transform:translateY(-1px)}
+.refdoc b{color:var(--accent)}
 </style>
 
 <main>
@@ -1073,7 +1079,24 @@ function renderNotes(){
     });
     body.appendChild(p);
   });
+  var rb = el("button","dpill","Docs"); rb.type = "button"; rb.title = "Reference documents"; rb.onclick = function(){ jumpNote("refs"); }; toc.appendChild(rb);
+  var rp = el("div","panel stack ndom"); rp.id = "n-refs";
+  rp.appendChild(el("h2","","Reference documents"));
+  rp.appendChild(el("p","sub","Your class's study documents. They open in Google Drive, and whether someone can view or download them depends on how the owner shared them."));
+  var ul = el("div","refs");
+  REFDOCS.forEach(function(r){
+    var a = el("a","refdoc"); a.href = r[1]; a.target = "_blank"; a.rel = "noopener noreferrer";
+    a.appendChild(el("b","",r[0])); a.appendChild(el("span","hint",r[2] + " \u00b7 opens in Google Drive"));
+    ul.appendChild(a);
+  });
+  rp.appendChild(ul); body.appendChild(rp);
 }
+var REFDOCS = [
+  ["Security+ Study Notes and Concepts Overview", "https://drive.google.com/file/d/1e3dFQFpRKTMaRlCBTgAXOkkitcMMwWhT/view?usp=sharing", "PDF, 26 pages"],
+  ["Security+ All 5 Domains (Intellectual Point)", "https://drive.google.com/file/d/1kK2xXSO9vJMAFEVhNWe5mKXYllVwEFUJ/view?usp=sharing", "PDF"],
+  ["Security+ Review Concepts (September 2026)", "https://drive.google.com/file/d/1cllznLpqIBcRrBJeyjmiyoURT6jQatIC/view?usp=sharing", "PDF"],
+  ["Security+ Notes (November 2026)", "https://drive.google.com/file/d/19a5c2cWu_tzv-k7R7xSFofqfkMzWqh8t/view?usp=sharing", "PDF"]
+];
 function jumpNote(id){
   var n = $("n-" + id); if(!n) return;
   n.scrollIntoView({block:"start", behavior:"smooth"});
